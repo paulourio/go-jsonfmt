@@ -43,7 +43,6 @@ func classifyNEON(data []byte, out []Masks) {
 	quote := archsimd.BroadcastUint8x16('"')
 	backslash := archsimd.BroadcastUint8x16('\\')
 	bit5 := archsimd.BroadcastUint8x16(0x20)
-	ctlMax := archsimd.BroadcastUint8x16(0x1F)
 	highMin := archsimd.BroadcastUint8x16(0x80)
 
 	for b := range out {
@@ -62,16 +61,18 @@ func classifyNEON(data []byte, out []Masks) {
 			spaceT.LookupOrZero(i2).Equal(x2), spaceT.LookupOrZero(i3).Equal(x3))
 		op := fold(w, opT.LookupOrZero(i0).Equal(y0), opT.LookupOrZero(i1).Equal(y1),
 			opT.LookupOrZero(i2).Equal(y2), opT.LookupOrZero(i3).Equal(y3))
-		ctl := fold(w, x0.LessEqual(ctlMax), x1.LessEqual(ctlMax), x2.LessEqual(ctlMax), x3.LessEqual(ctlMax))
+		// b < 0x20 reuses bit5, which leaves one vector register free;
+		// with a separate 0x1F constant, the loop reloaded a spilled one.
+		ctl := fold(w, x0.Less(bit5), x1.Less(bit5), x2.Less(bit5), x3.Less(bit5))
 		high := fold(w, x0.GreaterEqual(highMin), x1.GreaterEqual(highMin),
 			x2.GreaterEqual(highMin), x3.GreaterEqual(highMin))
 
-		// Store field by field rather than through a composite literal,
-		// which would go through a stack temporary.
+		// Store each pair of masks with one vector store, rather than
+		// moving both lanes to general registers first.
 		m := &out[b]
-		m.Quote, m.Backslash = pack2(q, bs)
-		m.Space, m.Op = pack2(sp, op)
-		m.Ctl, m.High = pack2(ctl, high)
+		store2(&m.Quote, q, bs)
+		store2(&m.Space, sp, op)
+		store2(&m.Ctl, ctl, high)
 	}
 }
 
@@ -89,10 +90,9 @@ func weigh(m archsimd.Mask8x16, w archsimd.Uint8x16) archsimd.Uint32x4 {
 	return m.ToInt8x16().ToBits().And(w).ReshapeToUint32s()
 }
 
-// pack2 ORs the two bytes of every lane of x and y (UZP1, UZP2, ORR) and
-// returns the two 64-bit masks.
-func pack2(x, y archsimd.Uint16x8) (uint64, uint64) {
+// store2 ORs the two bytes of every lane of x and y (UZP1, UZP2, ORR) and
+// stores the two resulting 64-bit masks at p and the field after it.
+func store2(p *uint64, x, y archsimd.Uint16x8) {
 	xb, yb := x.ReshapeToUint8s(), y.ReshapeToUint8s()
-	r := xb.ConcatEven(yb).Or(xb.ConcatOdd(yb)).ReshapeToUint64s()
-	return r.GetElem(0), r.GetElem(1)
+	xb.ConcatEven(yb).Or(xb.ConcatOdd(yb)).ReshapeToUint64s().StoreArray(pair(p))
 }

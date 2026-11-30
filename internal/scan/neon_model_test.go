@@ -7,12 +7,13 @@ import (
 )
 
 // A scalar model of classifyNEON (classify_arm64.go), step by step, so that
-// its lane arithmetic is checked on hosts that cannot run arm64 code; CI's
-// macOS job runs the kernel itself. Each archsimd operation follows its doc
-// comment: ConcatAddPairs(x, y) = [x0+x1, x2+x3, ..., y0+y1, ...] (wrapping
-// per lane), ConcatEven(x, y) = [x0, x2, ..., y0, y2, ...], ConcatOdd the
-// odd lanes, LookupOrZero(t, i) = t[i] for i < 16, else 0; reshapes are
-// little-endian. Keep it in step with the kernel.
+// its lane arithmetic is checked on hosts that cannot run arm64 code; the
+// kernel itself runs only in tests on an arm64 machine. Each archsimd
+// operation follows its doc comment: ConcatAddPairs(x, y) = [x0+x1, x2+x3,
+// ..., y0+y1, ...] (wrapping per lane), ConcatEven(x, y) = [x0, x2, ...,
+// y0, y2, ...], ConcatOdd the odd lanes, LookupOrZero(t, i) = t[i] for
+// i < 16, else 0; reshapes are little-endian. Keep it in step with the
+// kernel.
 type v16 [16]uint8
 
 func lanesU32(v v16) [4]uint32 {
@@ -112,7 +113,7 @@ func modelNEON(blk []byte) Masks {
 			bs[k][i] = x == '\\'
 			s[k][i] = sp[idx] == x
 			o[k][i] = op[idx] == y
-			ctl[k][i] = x <= 0x1F // the kernel's LessEqual(ctlMax)
+			ctl[k][i] = x < 0x20 // the kernel's Less(bit5)
 			hi[k][i] = x >= 0x80
 		}
 	}
