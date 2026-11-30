@@ -50,22 +50,25 @@ func classifyAVX2(data []byte, out []Masks) {
 		// Store field by field: a composite literal is copied with legacy-SSE
 		// MOVUPS, which stalls while the YMM upper halves are dirty.
 		m := &out[b]
-		m.Quote = join(lo.Equal(quote), hi.Equal(quote))
-		m.Backslash = join(lo.Equal(backslash), hi.Equal(backslash))
-		m.Space = join(spaceT.PermuteOrZeroGrouped(slo).Equal(lo),
-			spaceT.PermuteOrZeroGrouped(shi).Equal(hi))
-		m.Op = join(opT.PermuteOrZeroGrouped(ylo.BitsToInt8()).Equal(ylo),
-			opT.PermuteOrZeroGrouped(yhi.BitsToInt8()).Equal(yhi))
-		high := join(zero.Greater(slo), zero.Greater(shi))
+		//
+		// Extract each mask right after its compare, here rather than in a
+		// helper: the scheduler orders ready values by source position and
+		// places inlined code last, so a helper keeps every compare result
+		// live at once, which spills the constants to the stack.
+		m.Quote = uint64(lo.Equal(quote).ToBits()) | uint64(hi.Equal(quote).ToBits())<<32
+		m.Backslash = uint64(lo.Equal(backslash).ToBits()) | uint64(hi.Equal(backslash).ToBits())<<32
+		m.Space = uint64(spaceT.PermuteOrZeroGrouped(slo).Equal(lo).ToBits()) |
+			uint64(spaceT.PermuteOrZeroGrouped(shi).Equal(hi).ToBits())<<32
+		m.Op = uint64(opT.PermuteOrZeroGrouped(ylo.BitsToInt8()).Equal(ylo).ToBits()) |
+			uint64(opT.PermuteOrZeroGrouped(yhi.BitsToInt8()).Equal(yhi).ToBits())<<32
+		high := uint64(zero.Greater(slo).ToBits()) | uint64(zero.Greater(shi).ToBits())<<32
 		// Signed 0x20 > b holds for b < 0x20 and for b >= 0x80.
-		m.Ctl = join(bit5.BitsToInt8().Greater(slo), bit5.BitsToInt8().Greater(shi)) &^ high
+		ctl := uint64(bit5.BitsToInt8().Greater(slo).ToBits()) |
+			uint64(bit5.BitsToInt8().Greater(shi).ToBits())<<32
+		m.Ctl = ctl &^ high
 		m.High = high
 	}
 	// Leave the upper YMM halves clean: Go's own code uses legacy SSE
 	// encodings, which pay a transition penalty on dirty state.
 	archsimd.ClearAVXUpperBits()
-}
-
-func join(lo, hi archsimd.Mask8x32) uint64 {
-	return uint64(lo.ToBits()) | uint64(hi.ToBits())<<32
 }

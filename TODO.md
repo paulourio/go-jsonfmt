@@ -4,7 +4,6 @@ Open items from the second deep review (2026-11-29). Each performance item needs
 
 ## Measure, then keep or drop
 
-- AVX2 kernel: call `ToBits()` next to each compare and drop `join`, which removes three vector spills and all stack traffic from the loop (84 to 77 instructions per block at `GOAMD64=v3`). Measure with `BenchmarkClassify` and `BenchmarkStage1`.
 - `checkEscapes`: replace the `switch` with a simple-escape table and a branch-free `\u` hex check (39 branches to 15). Measure on escape-heavy text.
 - Stage 1: run `structure` once per chunk with the carried state in locals instead of once per block. The reviewer rated the gain low-confidence, because of new spills.
 - One-shot `Format`: size the output and the tape up front (see the roadmap in `docs/design.md`).
