@@ -4,13 +4,13 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"iter"
 	"maps"
 	"math"
 	"math/rand/v2"
 	"strings"
 	"testing"
 	"unicode/utf8"
+	"unsafe"
 
 	"github.com/paulourio/go-jsonfmt/internal/scan"
 )
@@ -269,6 +269,15 @@ func TestOverlappingBuffers(t *testing.T) {
 	}
 }
 
+// TestDocumentedMemory holds the memory figure that MaxInputSize's comment
+// and the jsonfmt -max-size flag's help state: about 16 bytes per JSON
+// value, which is one tape entry.
+func TestDocumentedMemory(t *testing.T) {
+	if n := unsafe.Sizeof(tok{}); n != 16 {
+		t.Errorf("a tape entry is %d bytes; update MaxInputSize's comment and cmd/jsonfmt's -max-size help, which say 16", n)
+	}
+}
+
 // TestKeptBuffers crosses the bound on buffers kept between documents: a
 // tape (16 bytes a value) and a table's slots (12 bytes a cell) just under
 // the bound are kept for the next document, and ones over it are dropped.
@@ -417,26 +426,17 @@ func TestReusedFormatterDoesNotAllocate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for name, src := range all(compareDocs(), corpus()) {
+	docs := maps.Clone(corpus())
+	for _, d := range compareDocs() {
+		docs[d.name] = d.src
+	}
+	for name, src := range docs {
 		dst, err := f.Append(nil, src) // grow the buffers
 		if err != nil {
 			t.Fatal(err)
 		}
 		if n := testing.AllocsPerRun(2, func() { dst, _ = f.Append(dst[:0], src) }); n != 0 {
 			t.Errorf("%s: %v allocations per Append, want 0", name, n)
-		}
-	}
-}
-
-// all yields the entries of every map.
-func all[K comparable, V any](ms ...map[K]V) iter.Seq2[K, V] {
-	return func(yield func(K, V) bool) {
-		for _, m := range ms {
-			for k, v := range maps.All(m) {
-				if !yield(k, v) {
-					return
-				}
-			}
 		}
 	}
 }

@@ -21,6 +21,7 @@ out=$(new_results) # replaces OUTDIR once the run succeeds
 mkdir -p "$bin"
 GOEXPERIMENT=simd,nojsonv2 go test -c -o "$bin/compare-v1.test" .
 GOEXPERIMENT=simd,jsonv2 go test -c -o "$bin/compare-v2.test" .
+"$bin/compare-v1.test" -test.run '^TestShapes$' -shapes "$out/shapes.txt" > /dev/null
 record_env "$out" "$cpus (parallel, one document shard per CPU)"
 
 # Document names come from the benchmark itself (one quick iteration each),

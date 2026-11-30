@@ -14,15 +14,15 @@ Since Go 1.27 the `jsonv2` experiment is on by default, and it reimplements `enc
 | `jsonv2-marshal` | `simd,jsonv2` | reference only: `jsonv2.Marshal(v, jsontext.WithIndent("    "))` of a value decoded once, untimed | not applicable | not applicable | re-encoded | one value per line |
 | `simd-v2build` | `simd,jsonv2` | jsonfmt AVX2, control | accepted | accepted | kept | inline, compact, table, expanded |
 
-The like-for-like comparisons are therefore `simd` against `jsonv1` and against `jsonv1-on-v2`: all three accept the same inputs and keep string bytes. The `jsonv2-marshal` column is a reference point for programs that hold Go values and call `Marshal` with indentation. Each document is decoded once, outside the timer, into its natural Go type: `[]node` structs for the nested shapes, `map[string]any` for `flat`, and `map[string][]any` for `keyarrays`. Only the encoding is timed, with stock options, so map keys come out in unspecified order and numbers pass through `float64`. Its throughput counts input bytes, like every other column. The standard-library formatters put every value on its own line, while ours also chooses inline, compact, and table layouts, so its output is smaller (the `out/in` table) and it makes more decisions per value.
+The like-for-like comparisons are therefore `simd` against `jsonv1` and against `jsonv1-on-v2`: all three accept the same inputs and keep string bytes. The `jsonv2-marshal` column is a reference point for programs that hold Go values and call `Marshal` with indentation. Each document is decoded once, outside the timer, into the Go type a program would hold (`decode` in `shapes`: structs for the nested shapes, maps for the others). Only the encoding is timed, with stock options, so map keys come out in unspecified order and numbers pass through `float64`. Its throughput counts input bytes, like every other column. The standard-library formatters put every value on its own line, while ours also chooses inline, compact, and table layouts, so its output is smaller (the `out/in` table) and it makes more decisions per value.
 
-The documents (`compare_test.go`), each grown to just over 1 MiB minified and also re-indented with two spaces:
+The documents (`shapes` in `compare_test.go`), each grown to just over 1 MiB minified and also re-indented with two spaces:
 
-- `flat`: one object of key-scalar members.
-- `keyarrays`: one object whose members are arrays of 1 to 24 scalars.
+- `flat`: one object of key-scalar members (strings, ints, floats, bools, null).
+- `keyarrays`: one object whose members are arrays of 1 to 24 scalars of one type.
 - `structs`: arrays of structs of arrays of structs of arrays of structs.
-- `structs-embedded`: the structs shape where every struct also holds a `payload` string containing a JSON-encoded document of the same shape, recursively encoded twice.
-- `structs-unicode`: the structs shape with non-ASCII text in every string.
+- `structs-embedded`: the structs shape where every struct also holds a `payload` string containing a JSON-encoded document of the same shape, recursively, so payloads of payloads are encoded twice and escapes pile up.
+- `structs-unicode`: the structs shape with non-ASCII text in every string, the slow path for counting display width.
 
 ## Environment
 

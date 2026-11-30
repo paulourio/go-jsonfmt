@@ -30,22 +30,9 @@ var corpus = sync.OnceValue(func() map[string][]byte {
 		"nested":  genNested,
 	} {
 		r := rand.New(rand.NewPCG(42, uint64(len(name))))
-		var b strings.Builder
-		b.WriteByte('[')
-		for b.Len() < benchSize {
-			if b.Len() > 1 {
-				b.WriteByte(',')
-			}
-			gen(r, &b)
-		}
-		b.WriteByte(']')
-		minified := []byte(b.String())
-		var pretty bytes.Buffer
-		if err := json.Indent(&pretty, minified, "", "  "); err != nil {
-			panic(err)
-		}
+		minified, indented := growDoc(r, benchSize, "[]", func(r *rand.Rand, b *strings.Builder, _ int) { gen(r, b) })
 		docs[name+"/min"] = minified
-		docs[name+"/indented"] = pretty.Bytes()
+		docs[name+"/indented"] = indented
 	}
 	files, _ := filepath.Glob(filepath.Join("testdata", "corpus", "*.json"))
 	for _, f := range files {
@@ -141,17 +128,19 @@ func BenchmarkFormat(b *testing.B) {
 func BenchmarkStage1(b *testing.B) {
 	for _, k := range scan.Kernels() {
 		for _, name := range corpusNames() {
-			src := corpus()[name]
-			b.Run(k.Name+"/"+name, func(b *testing.B) {
-				var s scan.Scanner
-				b.SetBytes(int64(len(src)))
-				for b.Loop() {
-					s.Reset(src, k)
-					for !s.Done() {
-						s.Next()
-					}
-				}
-			})
+			b.Run(k.Name+"/"+name, func(b *testing.B) { benchStage1(b, corpus()[name], k) })
+		}
+	}
+}
+
+// benchStage1 times scanning src with kernel k.
+func benchStage1(b *testing.B, src []byte, k scan.Kernel) {
+	var s scan.Scanner
+	b.SetBytes(int64(len(src)))
+	for b.Loop() {
+		s.Reset(src, k)
+		for !s.Done() {
+			s.Next()
 		}
 	}
 }

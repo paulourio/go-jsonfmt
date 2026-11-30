@@ -1,0 +1,5 @@
+flat	one object of key-scalar members (strings, ints, floats, bools, null).
+keyarrays	one object whose members are arrays of 1 to 24 scalars of one type.
+structs	arrays of structs of arrays of structs of arrays of structs.
+structs-embedded	the structs shape where every struct also holds a `payload` string containing a JSON-encoded document of the same shape, recursively, so payloads of payloads are encoded twice and escapes pile up.
+structs-unicode	the structs shape with non-ASCII text in every string, the slow path for counting display width.

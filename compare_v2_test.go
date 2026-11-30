@@ -5,7 +5,6 @@ package jsonfmt
 import (
 	"encoding/json/jsontext"
 	jsonv2 "encoding/json/v2"
-	"strings"
 )
 
 // With the jsonv2 experiment (the Go 1.27 default), encoding/json is
@@ -36,29 +35,11 @@ var (
 	ourKernels = []kernelChoice{{"simd-v2build", "avx2"}, {"simd-v2build", "neon"}}
 )
 
-// node is the Go type of one struct in the structs shapes (writeStruct).
-type node struct {
-	ID      int     `json:"id"`
-	Name    string  `json:"name"`
-	Score   float64 `json:"score"`
-	Active  bool    `json:"active"`
-	Payload string  `json:"payload,omitempty"`
-	Items   []node  `json:"items,omitempty"`
-}
-
-// prepareMarshal decodes src into its natural Go type and returns the timed
-// marshal step.
-func prepareMarshal(src []byte) (func([]byte) ([]byte, error), error) {
-	var v any
-	switch {
-	case src[0] == '[': // structs shapes: arrays of structs
-		v = new([]node)
-	case strings.Contains(string(src[:min(len(src), 64)]), "series_"):
-		v = new(map[string][]any)
-	default:
-		v = new(map[string]any)
-	}
-	if err := jsonv2.Unmarshal(src, v); err != nil {
+// prepareMarshal decodes the document into its shape's Go type and returns
+// the timed marshal step.
+func prepareMarshal(d compareDoc) (func([]byte) ([]byte, error), error) {
+	v := d.decode()
+	if err := jsonv2.Unmarshal(d.src, v); err != nil {
 		return nil, err
 	}
 	return func([]byte) ([]byte, error) {

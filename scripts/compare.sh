@@ -17,6 +17,7 @@ out=$(new_results)
 mkdir -p "$bin"
 GOEXPERIMENT=simd,nojsonv2 go test -c -o "$bin/compare-v1.test" .
 GOEXPERIMENT=simd,jsonv2 go test -c -o "$bin/compare-v2.test" .
+"$bin/compare-v1.test" -test.run '^TestShapes$' -shapes "$out/shapes.txt" > /dev/null
 record_env "$out" "$cpu"
 scripts/cpuload.sh > "$out/load-before.txt"
 round() {

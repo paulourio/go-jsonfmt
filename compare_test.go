@@ -3,8 +3,10 @@ package jsonfmt
 import (
 	"bytes"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"math/rand/v2"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -19,43 +21,64 @@ const compareSize = 1 << 20
 
 // shapes generates the comparison documents. Each generator appends one
 // member or element; growDoc repeats it until the document reaches
-// compareSize.
+// compareSize. scripts/compare.sh records each shape's description with its
+// results (see TestShapes), and scripts/comparereport.sh lists them.
 var shapes = []struct {
-	name string
-	open string
-	gen  func(r *rand.Rand, b *strings.Builder, i int)
+	name, desc string
+	open       string
+	gen        func(r *rand.Rand, b *strings.Builder, i int)
+	// decode returns a pointer to the Go type a program would decode the
+	// shape into; the jsonv2-marshal reference marshals that value.
+	decode func() any
 }{
-	// One object of key: scalar members (strings, ints, floats, bools, null).
-	{"flat", "{}", func(r *rand.Rand, b *strings.Builder, i int) {
-		fmt.Fprintf(b, `"field_%06d":%s`, i, scalarValue(r, "ascii"))
-	}},
-	// One object of key: [scalars], each array 1-24 values of one type.
-	{"keyarrays", "{}", func(r *rand.Rand, b *strings.Builder, i int) {
-		fmt.Fprintf(b, `"series_%06d":[`, i)
-		kind := []string{"int", "float", "ascii", "bool"}[r.IntN(4)]
-		for j := range 1 + r.IntN(24) {
-			if j > 0 {
-				b.WriteByte(',')
+	{
+		"flat", "one object of key-scalar members (strings, ints, floats, bools, null).", "{}",
+		func(r *rand.Rand, b *strings.Builder, i int) {
+			fmt.Fprintf(b, `"field_%06d":%s`, i, scalarValue(r, "ascii"))
+		}, func() any { return new(map[string]any) },
+	},
+	{
+		"keyarrays", "one object whose members are arrays of 1 to 24 scalars of one type.", "{}",
+		func(r *rand.Rand, b *strings.Builder, i int) {
+			fmt.Fprintf(b, `"series_%06d":[`, i)
+			kind := []string{"int", "float", "ascii", "bool"}[r.IntN(4)]
+			for j := range 1 + r.IntN(24) {
+				if j > 0 {
+					b.WriteByte(',')
+				}
+				b.WriteString(scalarValue(r, kind))
 			}
-			b.WriteString(scalarValue(r, kind))
-		}
-		b.WriteByte(']')
-	}},
-	// Arrays of structs of arrays of structs of arrays of structs.
-	{"structs", "[]", func(r *rand.Rand, b *strings.Builder, i int) {
-		writeStruct(r, b, i, 3, 0, "word")
-	}},
-	// The same, with every struct carrying a "payload" string that holds a
-	// JSON-encoded document of the same shape, recursively (payloads of
-	// payloads are encoded twice, so escapes pile up).
-	{"structs-embedded", "[]", func(r *rand.Rand, b *strings.Builder, i int) {
-		writeStruct(r, b, i, 3, 2, "word")
-	}},
-	// The structs shape with non-ASCII text in every string: the slow path
-	// for rune-width counting.
-	{"structs-unicode", "[]", func(r *rand.Rand, b *strings.Builder, i int) {
-		writeStruct(r, b, i, 3, 0, "unicode")
-	}},
+			b.WriteByte(']')
+		}, func() any { return new(map[string][]any) },
+	},
+	{
+		"structs", "arrays of structs of arrays of structs of arrays of structs.", "[]",
+		func(r *rand.Rand, b *strings.Builder, i int) {
+			writeStruct(r, b, i, 3, 0, "word")
+		}, func() any { return new([]node) },
+	},
+	{
+		"structs-embedded", "the structs shape where every struct also holds a `payload` string containing a JSON-encoded document of the same shape, recursively, so payloads of payloads are encoded twice and escapes pile up.", "[]",
+		func(r *rand.Rand, b *strings.Builder, i int) {
+			writeStruct(r, b, i, 3, 2, "word")
+		}, func() any { return new([]node) },
+	},
+	{
+		"structs-unicode", "the structs shape with non-ASCII text in every string, the slow path for counting display width.", "[]",
+		func(r *rand.Rand, b *strings.Builder, i int) {
+			writeStruct(r, b, i, 3, 0, "unicode")
+		}, func() any { return new([]node) },
+	},
+}
+
+// node is the Go type of one struct in the structs shapes (writeStruct).
+type node struct {
+	ID      int     `json:"id"`
+	Name    string  `json:"name"`
+	Score   float64 `json:"score"`
+	Active  bool    `json:"active"`
+	Payload string  `json:"payload,omitempty"`
+	Items   []node  `json:"items,omitempty"`
 }
 
 var asciiWords = []string{"alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel"}
@@ -91,7 +114,7 @@ func writeStruct(r *rand.Rand, b *strings.Builder, id, depth, payload int, text 
 	fmt.Fprintf(b, `{"id":%d,"name":%s,"score":%s,"active":%t`,
 		id, scalarValue(r, text), scalarValue(r, "float"), r.IntN(2) == 0)
 	// text is "word" or "unicode": names stay strings, so the shape has a
-	// fixed Go type (see node in compare_v2_test.go).
+	// fixed Go type (node).
 	if payload > 0 {
 		var inner strings.Builder
 		writeStruct(r, &inner, id, 2, payload-1, text)
@@ -115,44 +138,65 @@ func writeStruct(r *rand.Rand, b *strings.Builder, id, depth, payload int, text 
 	b.WriteByte('}')
 }
 
-func growDoc(seed uint64, open string, gen func(*rand.Rand, *strings.Builder, int)) []byte {
-	r := rand.New(rand.NewPCG(seed, 0x6a736f6e))
+// growDoc appends gen's items, comma-separated between the two brackets of
+// open, until the document reaches size. It returns the document minified
+// and indented with two spaces; the indented copy is larger than size.
+func growDoc(r *rand.Rand, size int, open string, gen func(*rand.Rand, *strings.Builder, int)) (minified, indented []byte) {
 	var b strings.Builder
-	b.Grow(compareSize + 64<<10)
+	b.Grow(size + 64<<10)
 	b.WriteByte(open[0])
-	for i := 0; b.Len() < compareSize; i++ {
+	for i := 0; b.Len() < size; i++ {
 		if i > 0 {
 			b.WriteByte(',')
 		}
 		gen(r, &b, i)
 	}
 	b.WriteByte(open[1])
-	return []byte(b.String())
+	minified = []byte(b.String())
+	var buf bytes.Buffer
+	if err := json.Indent(&buf, minified, "", "  "); err != nil {
+		panic(err)
+	}
+	return minified, buf.Bytes()
 }
 
-// compareDocs returns the comparison documents, each minified and indented
-// with two spaces (the indented copy is larger than compareSize).
-var compareDocs = sync.OnceValue(func() map[string][]byte {
-	docs := map[string][]byte{}
+// compareDoc is one comparison document.
+type compareDoc struct {
+	name   string // <shape>-min or <shape>-indented
+	src    []byte
+	decode func() any // the shape's decode target
+}
+
+// compareDocs returns the comparison documents: each shape minified and
+// indented with two spaces.
+var compareDocs = sync.OnceValue(func() []compareDoc {
+	var docs []compareDoc
 	for i, s := range shapes {
-		minified := growDoc(uint64(i+1), s.open, s.gen)
-		var indented bytes.Buffer
-		if err := json.Indent(&indented, minified, "", "  "); err != nil {
-			panic(fmt.Sprintf("%s: %v", s.name, err))
-		}
-		docs[s.name+"-min"] = minified
-		docs[s.name+"-indented"] = indented.Bytes()
+		minified, indented := growDoc(rand.New(rand.NewPCG(uint64(i+1), 0x6a736f6e)), compareSize, s.open, s.gen)
+		docs = append(docs, compareDoc{s.name + "-min", minified, s.decode}, compareDoc{s.name + "-indented", indented, s.decode})
 	}
 	return docs
 })
 
-func compareDocNames() []string {
-	var names []string
+// TestShapes checks that every shape is described, and with -shapes FILE
+// writes one "name<TAB>description" line per shape there for
+// scripts/comparereport.sh.
+func TestShapes(t *testing.T) {
+	var lines strings.Builder
 	for _, s := range shapes {
-		names = append(names, s.name+"-min", s.name+"-indented")
+		if s.desc == "" || strings.ContainsAny(s.desc, "\t\n") {
+			t.Errorf("shape %s: description %q must be one non-empty line", s.name, s.desc)
+		}
+		fmt.Fprintf(&lines, "%s\t%s\n", s.name, s.desc)
 	}
-	return names
+	if *shapesFile != "" {
+		if err := os.WriteFile(*shapesFile, []byte(lines.String()), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
 }
+
+var shapesFile = flag.String("shapes", "", "TestShapes writes the comparison shapes' descriptions to this `file`")
 
 // formatter is one implementation under comparison.
 //
@@ -162,13 +206,13 @@ func compareDocNames() []string {
 // decodes the document there and times only the encoding.
 type formatter struct {
 	name    string
-	prepare func(src []byte) (run func(dst []byte) ([]byte, error), err error)
+	prepare func(d compareDoc) (run func(dst []byte) ([]byte, error), err error)
 }
 
 // reformatter adapts a bytes-to-bytes formatter.
 func reformatter(name string, fn func(dst, src []byte) ([]byte, error)) formatter {
-	return formatter{name, func(src []byte) (func([]byte) ([]byte, error), error) {
-		return func(dst []byte) ([]byte, error) { return fn(dst, src) }, nil
+	return formatter{name, func(d compareDoc) (func([]byte) ([]byte, error), error) {
+		return func(dst []byte) ([]byte, error) { return fn(dst, d.src) }, nil
 	}}
 }
 
@@ -215,8 +259,8 @@ func ours(tb testing.TB) []formatter {
 // benchmark rows produces that same output, so the benchmark compares equal
 // work. It does not depend on which rows a build benchmarks (ourKernels).
 func TestCompareCorpus(t *testing.T) {
-	for _, name := range compareDocNames() {
-		src := compareDocs()[name]
+	for _, d := range compareDocs() {
+		name, src := d.name, d.src
 		if !json.Valid(src) || len(src) < compareSize {
 			t.Fatalf("%s: valid=%v size=%d", name, json.Valid(src), len(src))
 		}
@@ -231,20 +275,20 @@ func TestCompareCorpus(t *testing.T) {
 			}
 		}
 		for _, f := range ours(t) {
-			if out, err := runOnce(f, src); err != nil || !bytes.Equal(out, want) {
+			if out, err := runOnce(f, d); err != nil || !bytes.Equal(out, want) {
 				t.Fatalf("%s: benchmark row %s output differs (err %v)", name, f.name, err)
 			}
 		}
 		for _, f := range baselines {
-			if _, err := runOnce(f, src); err != nil {
+			if _, err := runOnce(f, d); err != nil {
 				t.Fatalf("%s/%s: %v", name, f.name, err)
 			}
 		}
 	}
 }
 
-func runOnce(f formatter, src []byte) ([]byte, error) {
-	run, err := f.prepare(src)
+func runOnce(f formatter, d compareDoc) ([]byte, error) {
+	run, err := f.prepare(d)
 	if err != nil {
 		return nil, err
 	}
@@ -255,11 +299,10 @@ func runOnce(f formatter, src []byte) ([]byte, error) {
 // are doc=<shape>/impl=<name>, for `benchstat -row /doc -col /impl`.
 func BenchmarkCompare(b *testing.B) {
 	impls := slices.Concat(baselines, ours(b))
-	for _, name := range compareDocNames() {
-		src := compareDocs()[name]
+	for _, d := range compareDocs() {
 		for _, f := range impls {
-			b.Run("doc="+name+"/impl="+f.name, func(b *testing.B) {
-				run, err := f.prepare(src)
+			b.Run("doc="+d.name+"/impl="+f.name, func(b *testing.B) {
+				run, err := f.prepare(d)
 				if err != nil {
 					b.Fatal(err)
 				}
@@ -269,12 +312,12 @@ func BenchmarkCompare(b *testing.B) {
 				}
 				// Throughput counts input bytes for every column, including
 				// the marshal reference, so the columns stay comparable.
-				b.SetBytes(int64(len(src)))
+				b.SetBytes(int64(len(d.src)))
 				b.ReportAllocs()
 				for b.Loop() {
 					out, _ = run(out[:0])
 				}
-				b.ReportMetric(float64(len(out))/float64(len(src)), "out/in")
+				b.ReportMetric(float64(len(out))/float64(len(d.src)), "out/in")
 			})
 		}
 	}
@@ -284,23 +327,13 @@ func BenchmarkCompare(b *testing.B) {
 // documents: the hot kernel next to the end-to-end numbers. Kernel names
 // follow the end-to-end columns (scalar, swar, simd).
 func BenchmarkCompareStage1(b *testing.B) {
-	for _, name := range compareDocNames() {
-		src := compareDocs()[name]
+	for _, d := range compareDocs() {
 		for _, k := range scan.Kernels() {
 			impl := k.Name
 			if impl == "avx2" || impl == "neon" {
 				impl = "simd"
 			}
-			b.Run("doc="+name+"/impl="+impl, func(b *testing.B) {
-				var s scan.Scanner
-				b.SetBytes(int64(len(src)))
-				for b.Loop() {
-					s.Reset(src, k)
-					for !s.Done() {
-						s.Next()
-					}
-				}
-			})
+			b.Run("doc="+d.name+"/impl="+impl, func(b *testing.B) { benchStage1(b, d.src, k) })
 		}
 	}
 }
