@@ -79,6 +79,7 @@ Each item lists what it changes in the code and what it is measured against.
 
 - **Carry-less multiply for prefix XOR.** Replace the six-shift `prefixXor` with `PCLMULQDQ` (amd64) or `PMULL` (arm64), both available as `Uint64x2.CarrylessMultiplyEven` in `archsimd`. Measure against the shift version in `BenchmarkStage1`; the register-file round trip may cancel the gain.
 - **Unrolled flattening.** The method `Scanner.flatten` now sizes its output with one popcount and fills it in a loop without capacity checks, which helped dense documents in stage 1. The simdjson scheme, eight unconditional stores per step into a buffer with slack, remains to be tried.
+- **Per-chunk bit pass (tried, dropped).** Running `structure` once per chunk, with the carried state in locals instead of in the `Scanner`, cut stage-1 instructions on every benchmark document but measured no faster. The loop then holds more values than amd64 has general registers, so it spills on every block. The per-block call stays.
 - **Fused versus split classification.** The kernel `Classify` currently fills a mask array before the bit pass reads it. A fused per-block loop avoids the 48-byte-per-block store and reload but needs the kernel inlined into the bit pass. Both variants should be benchmarked before choosing.
 
 ### AVX-512 (GCP C3, C3D, C4, C4D, N4 hosts)
@@ -98,7 +99,7 @@ AVX-512 targets Intel Sapphire, Emerald, and Granite Rapids, AMD Zen 4 (256-bit 
 
 ### Stage 2 and layout
 
-- **UTF-8 validation in stage 1.** For non-ASCII documents, a string's width is its rune count, which decodes rune by rune; exact widths on invalid UTF-8 (each stray byte counts as one) made string-dense non-ASCII documents about 30% slower than the earlier continuation-byte count. Part of that cost was the heap copy inside `utf8.RuneCount`, since removed; how much remains is pending measurement. For valid UTF-8 the continuation-byte count is exact, so validating UTF-8 per block in stage 1 (the simdjson lookup method, with `VPSHUFB` or `TBL`) would let valid documents, the common case, use it again, and only invalid ones pay for decoding.
+- **UTF-8 validation in stage 1.** For non-ASCII documents, a string's width is its rune count, which decodes rune by rune; exact widths on invalid UTF-8 (each stray byte counts as one) made string-dense non-ASCII documents about 30% slower than the earlier continuation-byte count. Removing the heap copy inside `utf8.RuneCount` did not recover it: a pinned A/B against a continuation-byte count still measured the text documents about 30% slower, for about 2% more instructions, so the cost lies in the decoder's branches rather than in extra work. For valid UTF-8 the continuation-byte count is exact, so validating UTF-8 per block in stage 1 (the simdjson lookup method, with `VPSHUFB` or `TBL`) would let valid documents, the common case, use it again, and only invalid ones pay for decoding.
 - **Number metadata on the tape.** Decimal alignment re-reads each number's text to find its point and exponent, twice per number; `scanNumber` already knows both and could record them in the scalar's unused `info` bits.
 
 ### Features
