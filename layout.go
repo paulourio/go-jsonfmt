@@ -3,6 +3,7 @@ package jsonfmt
 import (
 	"fmt"
 	"math"
+	"slices"
 )
 
 const spaces = "                                                                "
@@ -34,13 +35,14 @@ type outputLimit struct{}
 // wrapping ErrOutputTooLarge. The bound is checked once per line, so memory
 // use can exceed it by up to one line (at most about the input's size).
 func (p *printer) print(dst, src []byte, tape []tok) (out []byte, err error) {
-	p.src, p.tape, p.out = src, tape, dst
+	p.src, p.tape = src, tape
 	p.limitAt = math.MaxInt
 	if p.ratio > 0 {
 		// ratio <= outputRatioLimit and len(src) <= MaxInputSize, so
 		// ratio*len(src) fits; the sum with len(dst) saturates.
 		p.limitAt = satAdd(len(dst), p.ratio*len(src)+p.slack)
 	}
+	p.out = p.reserve(dst, int(tape[0].width))
 	defer func() {
 		if r := recover(); r != nil {
 			if _, ok := r.(outputLimit); !ok {
@@ -55,6 +57,24 @@ func (p *printer) print(dst, src []byte, tape []tok) (out []byte, err error) {
 		return dst, p.limitError(len(dst), len(src))
 	}
 	return p.out, nil
+}
+
+// reserve returns dst with room for the output when it lacks room for the
+// root's inline width w, which the output never undercuts: an expanded
+// layout replaces the spaces after separators with newlines and
+// indentation. Over the benchmark documents w is 54% to 91% of the output,
+// so twice w usually leaves nothing to grow. Without the reservation, a
+// one-shot Format, which starts from nil, grew the output by append's
+// steps of about 1.25 times and allocated several times its size on the
+// way. A dst with room for w is left alone, so a caller's buffer that fits
+// the output is never reallocated.
+func (p *printer) reserve(dst []byte, w int) []byte {
+	if cap(dst)-len(dst) >= w {
+		return dst
+	}
+	// w <= satWidth, so 2*w fits a uint on 32-bit platforms, and
+	// limitAt >= len(dst).
+	return slices.Grow(dst, int(min(2*uint(w), uint(p.limitAt-len(dst)))))
 }
 
 func (p *printer) limitError(dstLen, srcLen int) error {

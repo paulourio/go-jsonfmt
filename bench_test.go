@@ -124,6 +124,23 @@ func BenchmarkFormat(b *testing.B) {
 	}
 }
 
+// BenchmarkFormatOneShot measures Format, which starts every document with
+// empty buffers, unlike a reused Formatter.
+func BenchmarkFormatOneShot(b *testing.B) {
+	for _, name := range corpusNames() {
+		src := corpus()[name]
+		b.Run(name, func(b *testing.B) {
+			b.SetBytes(int64(len(src)))
+			b.ReportAllocs()
+			for b.Loop() {
+				if _, err := Format(src, DefaultOptions()); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
 // BenchmarkStage1 measures the scanner alone, per kernel.
 func BenchmarkStage1(b *testing.B) {
 	for _, k := range scan.Kernels() {

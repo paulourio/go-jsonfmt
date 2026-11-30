@@ -1,6 +1,7 @@
 package jsonfmt
 
 import (
+	"slices"
 	"unicode/utf8"
 	"unsafe"
 
@@ -106,6 +107,40 @@ func (b *builder) release(keep int) {
 	}
 }
 
+// push appends t to the tape.
+func (b *builder) push(t tok) {
+	if len(b.tape) == cap(b.tape) {
+		b.grow()
+	}
+	b.tape = append(b.tape, t)
+}
+
+// grow makes room for more entries. On a tape that has none yet, it
+// estimates the whole document's entries from stage 1's first chunk: every
+// entry takes at least two structural offsets (a scalar's start and the
+// separator after it, a string's quotes, a container's brackets), so half
+// the chunk's offsets, scaled to the input, covers a document of uniform
+// density. The estimate is capped at maxTapeBytesPerInputByte, so that a
+// dense first chunk ahead of one huge string cannot reserve far more than
+// the input's size. Later calls double the tape: append alone grows a large
+// slice by about 1.25 times, which allocated about five times the final
+// tape on the way. grow is kept out of line, off the path of every push.
+//
+//go:noinline
+func (b *builder) grow() {
+	n := len(b.tape)
+	if n == 0 {
+		chunk := uint64(max(min(len(b.src), scan.ChunkSize), 1))
+		n = int(uint64(len(b.idx)) * uint64(len(b.src)) / (2 * chunk))
+		n = min(n+n/8, len(b.src)*maxTapeBytesPerInputByte/int(unsafe.Sizeof(tok{})))
+	}
+	b.tape = slices.Grow(b.tape, max(n, 64))
+}
+
+// maxTapeBytesPerInputByte bounds the first tape allocation; the densest
+// benchmark document, minified nested objects, needs 2.9.
+const maxTapeBytesPerInputByte = 4
+
 // next returns the offset of the next structural byte, or len(src) at end.
 // A chunk may hold no structural bytes at all (inside a string longer than
 // a chunk, or in a run of whitespace), so it refills until one does; the
@@ -182,7 +217,7 @@ func (b *builder) open(p int, c byte) (next int, opened, ok bool) {
 		k, closer = kindObject, '}'
 	}
 	b.stack = append(b.stack, frame{at: len(b.tape), close: closer})
-	b.tape = append(b.tape, tok{off: uint32(p), info: uint32(k)})
+	b.push(tok{off: uint32(p), info: uint32(k)})
 	p = b.next()
 	if b.at(p) == closer {
 		b.complete(b.closeTop())
@@ -257,7 +292,7 @@ func (b *builder) str(p int) (next int, width uint32, ok bool) {
 	if q >= b.sc.NonASCII {
 		width = uint32(runeCount(b.src[p : q+1]))
 	}
-	b.tape = append(b.tape, tok{off: uint32(p), n: uint32(q + 1 - p), width: width, info: uint32(kindString)})
+	b.push(tok{off: uint32(p), n: uint32(q + 1 - p), width: width, info: uint32(kindString)})
 	return b.next(), width, true
 }
 
@@ -282,7 +317,7 @@ func (b *builder) scalar(p int) (uint32, bool) {
 		return 0, false
 	}
 	n := uint32(end - p)
-	b.tape = append(b.tape, tok{off: uint32(p), n: n, width: n, info: uint32(k)})
+	b.push(tok{off: uint32(p), n: n, width: n, info: uint32(k)})
 	return n, true
 }
 

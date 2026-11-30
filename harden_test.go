@@ -7,6 +7,7 @@ import (
 	"maps"
 	"math"
 	"math/rand/v2"
+	"runtime"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -275,6 +276,69 @@ func TestOverlappingBuffers(t *testing.T) {
 func TestDocumentedMemory(t *testing.T) {
 	if n := unsafe.Sizeof(tok{}); n != 16 {
 		t.Errorf("a tape entry is %d bytes; update MaxInputSize's comment and cmd/jsonfmt's -max-size help, which say 16", n)
+	}
+}
+
+// TestOneShotAllocation holds Format's buffer sizing: the tape is sized from
+// stage 1's first chunk and the output from the root's inline width, so a
+// call that starts from empty buffers allocates a small multiple of its
+// input. Growing both by append's steps allocated 6.6 to 23.9 times the input
+// on these documents.
+func TestOneShotAllocation(t *testing.T) {
+	if testing.Short() {
+		t.Skip("generates 10 MiB of documents")
+	}
+	if raceEnabled {
+		t.Skip("the race detector changes how the runtime allocates")
+	}
+	for _, d := range compareDocs() {
+		var before, after runtime.MemStats
+		runtime.ReadMemStats(&before)
+		if _, err := Format(d.src, DefaultOptions()); err != nil {
+			t.Fatal(err)
+		}
+		runtime.ReadMemStats(&after)
+		if got := float64(after.TotalAlloc-before.TotalAlloc) / float64(len(d.src)); got > 7 {
+			t.Errorf("%s: Format allocated %.1f times its input, want at most 7", d.name, got)
+		}
+	}
+}
+
+// TestAppendKeepsFittingBuffer holds that the output reservation never
+// reallocates a dst with room for the output, including layouts that
+// expand every container.
+func TestAppendKeepsFittingBuffer(t *testing.T) {
+	narrow := DefaultOptions()
+	narrow.Width = 8
+	docs := []string{`"s"`, `[1,2]`, `{"a":[1,2,3],"b":{"c":"日本語"}}`, `[[1],[2],{"k":[]}]`, `[]`}
+	for _, opt := range []Options{DefaultOptions(), narrow} {
+		f, err := NewFormatter(opt)
+		if err != nil {
+			t.Fatal(err)
+		}
+		srcs := [][]byte{}
+		for _, d := range docs {
+			srcs = append(srcs, []byte(d))
+		}
+		if !testing.Short() {
+			for _, d := range compareDocs() {
+				srcs = append(srcs, d.src)
+			}
+		}
+		for _, src := range srcs {
+			want, err := Format(src, opt)
+			if err != nil {
+				t.Fatal(err)
+			}
+			dst := make([]byte, 0, len(want))
+			got, err := f.Append(dst, src)
+			if err != nil || !bytes.Equal(got, want) {
+				t.Fatalf("Append(%.40q) = %v, differs from Format", src, err)
+			}
+			if unsafe.SliceData(got) != unsafe.SliceData(dst) {
+				t.Errorf("Width %d, %.40q: Append reallocated a dst with room for its %d-byte output", opt.Width, src, len(want))
+			}
+		}
 	}
 }
 
