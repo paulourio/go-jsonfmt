@@ -170,17 +170,38 @@ func (s *Scanner) checkEscapes(escaped uint64, base int) {
 			s.fail(len(s.src))
 			return
 		}
-		switch s.src[p] {
-		case '"', '\\', '/', 'b', 'f', 'n', 'r', 't':
-		case 'u':
-			if h := s.src[p:]; len(h) < 5 || !isHex(h[1]) || !isHex(h[2]) || !isHex(h[3]) || !isHex(h[4]) {
-				s.fail(p)
-			}
-		default:
+		c := escapeClass[s.src[p]]
+		if c&escSimple != 0 {
+			continue
+		}
+		// One branch for \u and its four digits: a missing digit (input
+		// too short, or a non-hex byte) clears the AND of their classes.
+		if h := s.src[p:]; c&escU == 0 || len(h) < 5 ||
+			escapeClass[h[1]]&escapeClass[h[2]]&escapeClass[h[3]]&escapeClass[h[4]]&escHex == 0 {
 			s.fail(p)
 		}
 	}
 }
+
+// Classes of the byte after a backslash, and of \u's digits.
+const (
+	escSimple = 1 << iota // " \ / b f n r t
+	escU                  // u, which takes four hex digits
+	escHex                // 0-9, a-f, A-F
+)
+
+var escapeClass = func() (t [256]uint8) {
+	for _, c := range []byte(`"\/bfnrt`) {
+		t[c] = escSimple
+	}
+	t['u'] = escU
+	for _, r := range []string{"09", "af", "AF"} {
+		for c := r[0]; c <= r[1]; c++ {
+			t[c] |= escHex
+		}
+	}
+	return t
+}()
 
 // flatten appends the offsets of the set bits of m. Reset sizes idx for
 // a whole chunk (64 offsets per block plus the sentinel), so the reslice
@@ -210,8 +231,4 @@ func prefixXor(x uint64) uint64 {
 	x ^= x << 16
 	x ^= x << 32
 	return x
-}
-
-func isHex(c byte) bool {
-	return '0' <= c && c <= '9' || 'a' <= c && c <= 'f' || 'A' <= c && c <= 'F'
 }

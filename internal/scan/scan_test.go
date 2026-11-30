@@ -1,6 +1,7 @@
 package scan
 
 import (
+	"bytes"
 	"math/rand/v2"
 	"slices"
 	"strings"
@@ -155,6 +156,35 @@ func TestStructuralMatchesReference(t *testing.T) {
 	}
 }
 
+// TestEscapes checks every byte after a backslash, and every byte in each
+// digit position of \u, against the reference: random input almost always
+// fails for some other reason first, which hides a wrong escape verdict.
+// Each string starts a block and also straddles a block boundary.
+func TestEscapes(t *testing.T) {
+	var cases [][]byte
+	for c := range 256 {
+		cases = append(cases, []byte{'"', '\\', byte(c), '"'})
+		for d := range 4 {
+			u := []byte(`"\u0aF9"`)
+			u[3+d] = byte(c)
+			cases = append(cases, u)
+		}
+	}
+	for _, k := range Kernels() {
+		var s Scanner
+		for _, c := range cases {
+			for _, pad := range []int{0, BlockSize - 3} {
+				src := append(bytes.Repeat([]byte(" "), pad), c...)
+				_, wantBad := refStructural(src)
+				scanAll(&s, src, k)
+				if gotBad := s.ErrOffset >= 0; gotBad != wantBad {
+					t.Errorf("kernel %s, input %q: error = %v, want %v", k.Name, src, gotBad, wantBad)
+				}
+			}
+		}
+	}
+}
+
 func TestNonASCII(t *testing.T) {
 	src := make([]byte, 300)
 	for i := range src {
@@ -257,4 +287,8 @@ func FuzzScanner(f *testing.F) {
 			}
 		}
 	})
+}
+
+func isHex(c byte) bool {
+	return '0' <= c && c <= '9' || 'a' <= c && c <= 'f' || 'A' <= c && c <= 'F'
 }
