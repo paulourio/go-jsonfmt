@@ -11,13 +11,7 @@
 # Usage: scripts/idlecpu.sh [N]
 set -eu
 want=${1:-1}
-snap() { grep '^cpu[0-9]' /proc/stat; }
-a=$(snap); sleep 2; b=$(snap)
-busy=$(printf '%s\n%s\n' "$a" "$b" | awk '
-	{ idle = $5 + $6; tot = 0; for (i = 2; i <= NF; i++) tot += $i
-	  id = substr($1, 4)
-	  if (id in T) { dt = tot - T[id]; printf "%s %.1f\n", id, (dt > 0 ? 100 * (dt - (idle - I[id])) / dt : 0) }
-	  else { T[id] = tot; I[id] = idle } }')
+busy=$(scripts/cpuload.sh -busy)
 pressure=$(awk '/^some/ { sub("avg10=", "", $2); print $2 }' /proc/pressure/cpu 2>/dev/null || echo 0)
 # lscpu -e: CPU CORE ONLINE MAXMHZ, one line per logical CPU.
 pick=$(lscpu -e=CPU,CORE,ONLINE,MAXMHZ | awk -v busy="$busy" -v want="$want" '

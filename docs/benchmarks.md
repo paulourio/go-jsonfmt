@@ -10,6 +10,7 @@ The corpus is `bench_test.go`'s synthetic documents (about 4 MiB each, minified 
 - Pinned logical CPU: 8
 - Go: go1.27.3-X:nodwarf5 linux/amd64, GOAMD64=v3
 - CPU pressure before and after: `some avg10=0.50 avg60=0.34 avg300=2.54 total=23268387357`, `some avg10=3.97 avg60=7.15 avg300=4.02 total=23279778471`
+- Rounds: 6
 
 Per-CPU busy share over 2 s before the run:
 
@@ -35,9 +36,6 @@ round 6: some avg10=0.05 avg60=0.16 avg300=1.74 total=23269203062 | cpu8=0.0%
 ## Format: SIMD build versus SWAR build
 
 ```
-goos: linux
-goarch: amd64
-pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
                          │     swar     │                simd                │
                          │    sec/op    │   sec/op     vs base               │
@@ -73,9 +71,6 @@ geomean                    302.8Mi        389.9Mi       +28.76%
 The baseline only re-indents; it makes no layout decisions. It is `json.Indent` as Go 1.27 builds it by default, reimplemented on the v2 engine (the `jsonv2` experiment is on by default); [compare.md](compare.md) also measures the classic v1 scanner.
 
 ```
-goos: linux
-goarch: amd64
-pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
                          │   indent    │               jsonfmt                │
                          │   sec/op    │    sec/op     vs base                │
@@ -109,9 +104,6 @@ geomean                     532.9Mi        389.9Mi       -26.83%
 ## Stage 1 and kernels
 
 ```
-goos: linux
-goarch: amd64
-pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
                                 │    stage1     │
                                 │      B/s      │

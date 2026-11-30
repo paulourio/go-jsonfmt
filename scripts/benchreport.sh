@@ -10,7 +10,7 @@ trap 'rm -rf "$tmp"' EXIT
 # Compare stdlib Indent with Format by giving both the same benchmark name.
 sed 's/^BenchmarkStdlibIndent/BenchmarkFormat/' "$dir/stdlib-indent.txt" > "$tmp/indent.txt"
 
-block() { printf '```\n'; "$@"; printf '```\n'; }
+. "$(dirname "$0")/report.sh"
 
 rounds=$(wc -l < "$dir/rounds.txt" | tr -d ' ')
 cat <<HEAD
@@ -22,19 +22,8 @@ cat <<'HEAD'
 
 The corpus is `bench_test.go`'s synthetic documents (about 4 MiB each, minified and indented) plus `twitter.json` and `citm_catalog.json` from simdjson when `make corpus` has fetched them.
 
-## Environment
-
 HEAD
-printf -- '- CPU: %s\n' "$(cat "$dir/cpu-model.txt")"
-printf -- '- Pinned logical CPU: %s\n' "$(cat "$dir/cpu.txt")"
-printf -- '- Go: %s, %s\n' "$(cut -d' ' -f3- "$dir/go-version.txt")" "$(cat "$dir/build-env.txt")"
-printf -- '- CPU pressure before and after: `%s`, `%s`\n\n' \
-	"$(grep '^some' "$dir/load-before.txt")" "$(grep '^some' "$dir/load-after.txt")"
-printf 'Per-CPU busy share over 2 s before the run:\n\n'
-block sed '/^$/q' "$dir/load-before.txt"
-printf '\nLoad of the pinned core after every round:\n\n'
-block cat "$dir/rounds.txt"
-
+environment "$dir"
 printf '\n## Format: SIMD build versus SWAR build\n\n'
 block benchstat -filter '.unit:(sec/op OR B/s)' swar="$dir/format-swar.txt" simd="$dir/format-simd.txt"
 if grep -q 'allocs/op' "$dir/format-simd.txt"; then

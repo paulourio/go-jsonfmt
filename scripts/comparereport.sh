@@ -5,7 +5,7 @@
 set -eu
 dir=${1:?usage: scripts/comparereport.sh RESULTS_DIR}
 
-block() { printf '```\n'; "$@" | sed '/^goos:/d;/^goarch:/d;/^pkg:/d'; printf '```\n'; }
+. "$(dirname "$0")/report.sh"
 
 cat <<'EOF'
 # Comparison on 1 MiB documents
@@ -30,19 +30,6 @@ The documents (`shapes` in `compare_test.go`), each grown to just over 1 MiB min
 
 EOF
 awk -F'\t' '{ printf "- `%s`: %s\n", $1, $2 }' "$dir/shapes.txt"
-cat <<'EOF'
-
-## Environment
-
-EOF
-printf -- '- CPU: %s\n' "$(cat "$dir/cpu-model.txt")"
-printf -- '- Pinned logical CPU: %s\n' "$(cat "$dir/cpu.txt")"
-printf -- '- Go: %s, %s\n' "$(cut -d' ' -f3- "$dir/go-version.txt")" "$(cat "$dir/build-env.txt")"
-printf -- '- CPU pressure before and after: `%s`, `%s`\n' \
-	"$(grep '^some' "$dir/load-before.txt")" "$(grep '^some' "$dir/load-after.txt")"
-if [ -s "$dir/rounds.txt" ]; then
-	printf -- '- Rounds: %s\n' "$(wc -l < "$dir/rounds.txt" | tr -d ' ')"
-fi
 printf '\n'
 if [ -f "$dir/shards.txt" ]; then
 	printf 'This was a **parallel run** (`scripts/compare-parallel.sh`): documents were sharded across physical cores, and every implementation of a document ran on that document'"'"'s core. Compare columns within a row only. Absolute throughput is lower than in a single-core run, because of all-core turbo and the shared L3, and rows ran on different cores.\n\n'
@@ -50,13 +37,7 @@ if [ -f "$dir/shards.txt" ]; then
 	awk '{ printf "| `%s` | %s |\n", $1, $2 }' "$dir/shards.txt"
 	printf '\n'
 fi
-printf 'Per-CPU busy share over 2 s before the run:\n\n'
-block sed '/^$/q' "$dir/load-before.txt"
-if [ -s "$dir/rounds.txt" ]; then
-	printf '\nLoad of the pinned core after every round:\n\n'
-	block cat "$dir/rounds.txt"
-fi
-
+environment "$dir"
 printf '\n## End-to-end throughput\n\n'
 block benchstat -row /doc -col /impl -filter '.unit:B/s' compare="$dir/compare.txt"
 

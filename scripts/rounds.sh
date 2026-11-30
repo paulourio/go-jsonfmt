@@ -27,8 +27,8 @@ run_rounds() {
 	_rr_i=1
 	while [ "$_rr_i" -le "$ROUNDS" ]; do
 		"$@"
-		_rr_load=$(scripts/cpuload.sh | tr '\t' '\n' | awk -v s="$_rr_sib" 'BEGIN { split(s, w, " "); for (k in w) want[w[k]] = 1 }
-			($1 in want) { printf "%s=%s ", $1, $2 }')
+		_rr_load=$(scripts/cpuload.sh -busy | awk -v s="$_rr_sib" 'BEGIN { split(s, w, " "); for (k in w) want[w[k]] = 1 }
+			(("cpu" $1) in want) { printf "cpu%s=%s%% ", $1, $2 }')
 		echo "round $_rr_i: $(grep '^some' /proc/pressure/cpu) | $_rr_load" >> "$_rr_out/rounds.txt"
 		_rr_i=$((_rr_i + 1))
 	done
