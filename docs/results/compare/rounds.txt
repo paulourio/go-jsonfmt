@@ -1,0 +1,6 @@
+round 1: some avg10=0.00 avg60=0.21 avg300=1.32 total=23283907708 | cpu10=4.0% 
+round 2: some avg10=0.34 avg60=0.37 avg300=1.10 total=23284604558 | cpu10=5.0% 
+round 3: some avg10=0.33 avg60=0.33 avg300=0.91 total=23285204030 | cpu10=3.5% 
+round 4: some avg10=0.13 avg60=0.18 avg300=0.73 total=23285744004 | cpu10=3.5% 
+round 5: some avg10=0.27 avg60=0.12 avg300=0.58 total=23286046923 | cpu10=32.2% 
+round 6: some avg10=0.13 avg60=0.18 avg300=0.49 total=23286531796 | cpu10=2.5% 

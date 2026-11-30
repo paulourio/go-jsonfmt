@@ -1,0 +1,600 @@
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv1         	     177	   3345816 ns/op	 313.40 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=scalar         	     175	   3426084 ns/op	 306.06 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=swar           	     297	   2020172 ns/op	 519.06 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd           	     430	   1396448 ns/op	 750.89 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1    	     154	   3895181 ns/op	 310.55 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=scalar    	     159	   3733038 ns/op	 324.04 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=swar      	     282	   2118986 ns/op	 570.86 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd      	     426	   1431608 ns/op	 844.96 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1    	     100	   5167133 ns/op	 202.98 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=scalar    	      84	   6966545 ns/op	 150.55 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=swar      	     100	   5521776 ns/op	 189.94 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd      	     120	   4975601 ns/op	 210.79 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1         	      92	   6314715 ns/op	 261.32 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=scalar         	      72	   8000645 ns/op	 206.25 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=swar           	     100	   5880833 ns/op	 280.60 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd           	     122	   4867836 ns/op	 338.99 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1                	     100	   5166033 ns/op	 203.05 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=scalar                	      97	   6135385 ns/op	 170.97 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=swar                  	     122	   4850545 ns/op	 216.26 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=simd                  	     141	   4216602 ns/op	 248.77 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1           	      76	   7641900 ns/op	 286.18 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=scalar           	      68	   8749767 ns/op	 249.95 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=swar             	     100	   5739470 ns/op	 381.04 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd             	     133	   4468230 ns/op	 489.45 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1       	     172	   3462375 ns/op	 304.27 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=scalar       	     228	   2629474 ns/op	 400.65 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=swar         	     502	   1194616 ns/op	 881.88 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd         	    1052	    567657 ns/op	1855.88 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1  	     166	   3583603 ns/op	 309.41 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=scalar  	     218	   2752877 ns/op	 402.78 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=swar    	     487	   1225888 ns/op	 904.48 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd    	    1035	    576857 ns/op	1922.12 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1        	     100	   5034515 ns/op	 208.31 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=scalar        	      92	   6467169 ns/op	 162.16 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=swar          	     100	   5038290 ns/op	 208.15 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd          	     136	   4370659 ns/op	 239.95 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1   	      84	   7083010 ns/op	 286.80 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=scalar   	      66	   8539617 ns/op	 237.88 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=swar     	     100	   5827093 ns/op	 348.61 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd     	     127	   4711994 ns/op	 431.11 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv2         	     100	   5496680 ns/op	 190.77 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-dupok   	     462	   1290774 ns/op	 812.37 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv1-on-v2   	     463	   1300393 ns/op	 806.36 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-marshal 	      86	   7204403 ns/op	 145.55 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd-v2build   	     430	   1387101 ns/op	 755.95 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2    	      97	   5309072 ns/op	 227.85 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-dupok         	     450	   1335327 ns/op	 905.88 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1-on-v2         	     445	   1334459 ns/op	 906.47 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-marshal       	      96	   7263985 ns/op	 166.53 MB/s	         1.066 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd-v2build         	     422	   1411830 ns/op	 856.79 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2               	     170	   3471197 ns/op	 302.15 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-dupok         	     222	   2678765 ns/op	 391.53 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1-on-v2         	     222	   2684009 ns/op	 390.77 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-marshal       	      39	  18420112 ns/op	  56.94 MB/s	         2.016 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd-v2build         	     121	   4934269 ns/op	 212.56 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2          	     159	   3722635 ns/op	 443.28 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-dupok    	     202	   2929421 ns/op	 563.31 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1-on-v2    	     204	   2926384 ns/op	 563.89 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-marshal  	      49	  16934796 ns/op	  97.44 MB/s	         1.281 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd-v2build    	     100	   5056700 ns/op	 326.33 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2                 	     172	   3473757 ns/op	 301.97 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-dupok           	     218	   2729016 ns/op	 384.38 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1-on-v2           	     219	   2728992 ns/op	 384.38 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-marshal         	     100	   5672352 ns/op	 184.93 MB/s	         3.003 out/in
+BenchmarkCompare/doc=structs-min/impl=simd-v2build           	     139	   4271809 ns/op	 245.56 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2            	     157	   3833005 ns/op	 570.57 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-dupok      	     184	   3207914 ns/op	 681.75 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1-on-v2      	     187	   3210783 ns/op	 681.14 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-marshal    	      98	   5761438 ns/op	 379.59 MB/s	         1.440 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd-v2build      	     130	   4556032 ns/op	 480.02 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2        	     510	   1174593 ns/op	 896.91 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-dupok  	     524	   1138386 ns/op	 925.44 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1-on-v2  	     525	   1140987 ns/op	 923.33 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-marshal         	     324	   1813449 ns/op	 580.94 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd-v2build           	    1044	    572653 ns/op	1839.69 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2            	     494	   1196989 ns/op	 926.32 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-dupok      	     516	   1156281 ns/op	 958.93 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1-on-v2      	     520	   1155809 ns/op	 959.32 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-marshal    	     324	   1826151 ns/op	 607.17 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd-v2build      	    1027	    580692 ns/op	1909.43 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2                  	     165	   3603538 ns/op	 291.03 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-dupok            	     194	   3067773 ns/op	 341.85 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1-on-v2            	     195	   3059176 ns/op	 342.81 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-marshal          	     100	   5578879 ns/op	 187.98 MB/s	         2.730 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd-v2build            	     134	   4450615 ns/op	 235.63 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2             	     150	   3974498 ns/op	 511.10 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-dupok       	     174	   3424377 ns/op	 593.21 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1-on-v2       	     172	   3456595 ns/op	 587.68 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-marshal     	     100	   5571968 ns/op	 364.57 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd-v2build       	     127	   4680717 ns/op	 433.99 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv1         	     177	   3355968 ns/op	 312.45 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=scalar         	     175	   3420681 ns/op	 306.54 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=swar           	     295	   2028294 ns/op	 516.98 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd           	     424	   1423534 ns/op	 736.61 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1    	     151	   3913748 ns/op	 309.08 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=scalar    	     157	   3787053 ns/op	 319.42 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=swar      	     273	   2181535 ns/op	 554.49 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd      	     414	   1462565 ns/op	 827.07 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1    	     100	   5104074 ns/op	 205.49 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=scalar    	      86	   6963289 ns/op	 150.62 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=swar      	     100	   5559767 ns/op	 188.64 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd      	     100	   5000926 ns/op	 209.73 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1         	      92	   6345545 ns/op	 260.05 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=scalar         	      69	   8268555 ns/op	 199.57 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=swar           	      98	   6058381 ns/op	 272.38 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd           	     100	   5206365 ns/op	 316.95 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1                	     100	   5313444 ns/op	 197.42 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=scalar                	      93	   6283218 ns/op	 166.95 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=swar                  	     121	   4917864 ns/op	 213.30 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=simd                  	     138	   4341287 ns/op	 241.63 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1           	      76	   7651320 ns/op	 285.83 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=scalar           	      68	   8789220 ns/op	 248.83 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=swar             	      99	   5870835 ns/op	 372.52 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd             	     129	   4581885 ns/op	 477.31 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1       	     172	   3447015 ns/op	 305.63 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=scalar       	     228	   2636738 ns/op	 399.55 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=swar         	     492	   1229100 ns/op	 857.13 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd         	     998	    596109 ns/op	1767.30 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1  	     169	   3547280 ns/op	 312.57 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=scalar  	     218	   2744191 ns/op	 404.05 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=swar    	     456	   1295443 ns/op	 855.92 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd    	     976	    615014 ns/op	1802.87 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1        	     100	   5014969 ns/op	 209.12 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=scalar        	      90	   6600576 ns/op	 158.88 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=swar          	     100	   5158246 ns/op	 203.31 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd          	     130	   4549846 ns/op	 230.50 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1   	      82	   7101202 ns/op	 286.06 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=scalar   	      66	   8631957 ns/op	 235.33 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=swar     	     100	   5974452 ns/op	 340.01 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd     	     127	   4675973 ns/op	 434.43 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv2         	     100	   5394053 ns/op	 194.40 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-dupok   	     463	   1302661 ns/op	 804.95 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv1-on-v2   	     459	   1292761 ns/op	 811.12 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-marshal 	      86	   7098790 ns/op	 147.71 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd-v2build   	     417	   1433389 ns/op	 731.54 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2    	     110	   5396944 ns/op	 224.14 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-dupok         	     444	   1344906 ns/op	 899.43 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1-on-v2         	     448	   1343712 ns/op	 900.23 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-marshal       	      87	   7126240 ns/op	 169.75 MB/s	         1.066 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd-v2build         	     408	   1460369 ns/op	 828.32 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2               	     169	   3541523 ns/op	 296.15 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-dupok         	     219	   2728742 ns/op	 384.36 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1-on-v2         	     219	   2721794 ns/op	 385.34 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-marshal       	      45	  18173771 ns/op	  57.71 MB/s	         2.016 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd-v2build         	     100	   5052941 ns/op	 207.57 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2          	     156	   3787324 ns/op	 435.71 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-dupok    	     200	   2994916 ns/op	 550.99 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1-on-v2    	     201	   2981130 ns/op	 553.54 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-marshal  	      46	  18085691 ns/op	  91.24 MB/s	         1.281 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd-v2build    	     100	   5214468 ns/op	 316.46 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2                 	     168	   3546309 ns/op	 295.79 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-dupok           	     210	   2841644 ns/op	 369.14 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1-on-v2           	     212	   2850118 ns/op	 368.05 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-marshal         	     100	   5805181 ns/op	 180.70 MB/s	         3.003 out/in
+BenchmarkCompare/doc=structs-min/impl=simd-v2build           	     138	   4328454 ns/op	 242.34 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2            	     151	   3923591 ns/op	 557.39 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-dupok      	     183	   3256032 ns/op	 671.67 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1-on-v2      	     181	   3299044 ns/op	 662.91 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-marshal    	      99	   5888097 ns/op	 371.42 MB/s	         1.440 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd-v2build      	     127	   4715573 ns/op	 463.78 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2        	     495	   1202264 ns/op	 876.27 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-dupok  	     516	   1166850 ns/op	 902.86 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1-on-v2  	     507	   1166683 ns/op	 902.99 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-marshal         	     320	   1842643 ns/op	 571.73 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd-v2build           	     955	    619260 ns/op	1701.23 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2            	     486	   1217006 ns/op	 911.08 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-dupok      	     510	   1165118 ns/op	 951.66 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1-on-v2      	     518	   1200385 ns/op	 923.70 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-marshal    	     312	   1854005 ns/op	 598.05 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd-v2build      	     972	    626967 ns/op	1768.50 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2                  	     164	   3719170 ns/op	 281.98 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-dupok            	     190	   3152431 ns/op	 332.67 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1-on-v2            	     193	   3083226 ns/op	 340.14 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-marshal          	     100	   5605112 ns/op	 187.10 MB/s	         2.730 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd-v2build            	     134	   4453179 ns/op	 235.50 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2             	     152	   3924664 ns/op	 517.59 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-dupok       	     172	   3423685 ns/op	 593.33 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1-on-v2       	     172	   3480043 ns/op	 583.72 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-marshal     	     100	   5604339 ns/op	 362.46 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd-v2build       	     124	   4773611 ns/op	 425.54 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv1         	     175	   3405237 ns/op	 307.93 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=scalar         	     171	   3469711 ns/op	 302.21 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=swar           	     290	   2072191 ns/op	 506.03 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd           	     424	   1412830 ns/op	 742.19 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1    	     157	   3806634 ns/op	 317.77 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=scalar    	     159	   3727833 ns/op	 324.49 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=swar      	     273	   2197162 ns/op	 550.55 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd      	     412	   1443514 ns/op	 837.99 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1    	     100	   5138973 ns/op	 204.09 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=scalar    	      85	   6911591 ns/op	 151.75 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=swar      	     100	   5539560 ns/op	 189.33 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd      	     120	   4993590 ns/op	 210.03 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1         	      91	   6386942 ns/op	 258.36 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=scalar         	      72	   8268789 ns/op	 199.57 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=swar           	      98	   6065558 ns/op	 272.05 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd           	     100	   5089461 ns/op	 324.23 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1                	     100	   5294415 ns/op	 198.13 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=scalar                	      97	   6271330 ns/op	 167.26 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=swar                  	     121	   4917457 ns/op	 213.32 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=simd                  	     139	   4317384 ns/op	 242.96 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1           	      76	   7660893 ns/op	 285.47 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=scalar           	      64	   8785093 ns/op	 248.94 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=swar             	     100	   5827215 ns/op	 375.31 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd             	     129	   4614336 ns/op	 473.95 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1       	     172	   3469883 ns/op	 303.61 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=scalar       	     225	   2635640 ns/op	 399.71 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=swar         	     493	   1227890 ns/op	 857.98 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd         	     994	    602159 ns/op	1749.54 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1  	     166	   3574980 ns/op	 310.15 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=scalar  	     213	   2789768 ns/op	 397.45 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=swar    	     471	   1290951 ns/op	 858.89 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd    	     993	    611386 ns/op	1813.57 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1        	     120	   4989500 ns/op	 210.19 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=scalar        	      92	   6540592 ns/op	 160.34 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=swar          	     100	   5132793 ns/op	 204.32 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd          	     132	   4509149 ns/op	 232.58 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1   	      84	   7201212 ns/op	 282.09 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=scalar   	      64	   8766985 ns/op	 231.71 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=swar     	      98	   5977964 ns/op	 339.81 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd     	     128	   4683144 ns/op	 433.76 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv2         	     100	   5371832 ns/op	 195.20 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-dupok   	     462	   1284788 ns/op	 816.15 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv1-on-v2   	     470	   1280354 ns/op	 818.98 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-marshal 	      96	   7182483 ns/op	 145.99 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd-v2build   	     418	   1434070 ns/op	 731.19 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2    	     110	   5391044 ns/op	 224.38 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-dupok         	     447	   1336470 ns/op	 905.11 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1-on-v2         	     448	   1329221 ns/op	 910.04 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-marshal       	      85	   7142901 ns/op	 169.35 MB/s	         1.066 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd-v2build         	     410	   1461166 ns/op	 827.86 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2               	     174	   3454141 ns/op	 303.64 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-dupok         	     222	   2719434 ns/op	 385.68 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1-on-v2         	     225	   2660028 ns/op	 394.29 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-marshal       	      45	  18008977 ns/op	  58.24 MB/s	         2.016 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd-v2build         	     100	   5020980 ns/op	 208.89 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2          	     162	   3687655 ns/op	 447.48 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-dupok    	     204	   2906401 ns/op	 567.77 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1-on-v2    	     205	   2935836 ns/op	 562.08 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-marshal  	      48	  18574068 ns/op	  88.84 MB/s	         1.281 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd-v2build    	     100	   5163196 ns/op	 319.60 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2                 	     171	   3496262 ns/op	 300.03 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-dupok           	     210	   2888534 ns/op	 363.15 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1-on-v2           	     211	   2829554 ns/op	 370.72 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-marshal         	     100	   5962193 ns/op	 175.94 MB/s	         3.003 out/in
+BenchmarkCompare/doc=structs-min/impl=simd-v2build           	     134	   4421650 ns/op	 237.24 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2            	     153	   3891175 ns/op	 562.04 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-dupok      	     189	   3153691 ns/op	 693.47 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1-on-v2      	     188	   3181591 ns/op	 687.39 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-marshal    	      96	   5819554 ns/op	 375.80 MB/s	         1.440 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd-v2build      	     128	   4649855 ns/op	 470.33 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2        	     506	   1189166 ns/op	 885.92 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-dupok  	     518	   1150658 ns/op	 915.57 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1-on-v2  	     522	   1150475 ns/op	 915.71 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-marshal         	     326	   1803563 ns/op	 584.12 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd-v2build           	     988	    598365 ns/op	1760.64 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2            	     495	   1213303 ns/op	 913.86 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-dupok      	     511	   1175644 ns/op	 943.14 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1-on-v2      	     505	   1185239 ns/op	 935.50 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-marshal    	     319	   1835951 ns/op	 603.93 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd-v2build      	     843	    629741 ns/op	1760.71 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2                  	     165	   3622410 ns/op	 289.51 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-dupok            	     194	   3049257 ns/op	 343.93 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1-on-v2            	     193	   3097360 ns/op	 338.59 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-marshal          	     100	   5620033 ns/op	 186.60 MB/s	         2.730 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd-v2build            	     132	   4555659 ns/op	 230.20 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2             	     146	   4067798 ns/op	 499.38 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-dupok       	     166	   3585930 ns/op	 566.49 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1-on-v2       	     166	   3564758 ns/op	 569.85 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-marshal     	      99	   5642661 ns/op	 360.00 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd-v2build       	     122	   4864470 ns/op	 417.59 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv1         	     177	   3374078 ns/op	 310.78 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=scalar         	     174	   3436947 ns/op	 305.09 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=swar           	     288	   2057873 ns/op	 509.55 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd           	     418	   1440810 ns/op	 727.77 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1    	     156	   3806439 ns/op	 317.79 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=scalar    	     160	   3739181 ns/op	 323.51 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=swar      	     278	   2133378 ns/op	 567.01 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd      	     418	   1436078 ns/op	 842.33 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1    	     100	   5114515 ns/op	 205.07 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=scalar    	      85	   6921872 ns/op	 151.52 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=swar      	     100	   5559003 ns/op	 188.67 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd      	     120	   4997610 ns/op	 209.86 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1         	      94	   6289819 ns/op	 262.35 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=scalar         	      67	   8274664 ns/op	 199.42 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=swar           	      96	   6018158 ns/op	 274.20 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd           	     100	   5122389 ns/op	 322.15 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1                	     100	   5344711 ns/op	 196.26 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=scalar                	      93	   6283485 ns/op	 166.94 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=swar                  	     122	   4874814 ns/op	 215.18 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=simd                  	     139	   4308438 ns/op	 243.47 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1           	      76	   7677460 ns/op	 284.86 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=scalar           	      68	   8874254 ns/op	 246.44 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=swar             	     100	   5856109 ns/op	 373.45 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd             	     129	   4692592 ns/op	 466.05 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1       	     171	   3475451 ns/op	 303.13 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=scalar       	     226	   2672182 ns/op	 394.25 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=swar         	     487	   1226490 ns/op	 858.96 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd         	     985	    607360 ns/op	1734.56 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1  	     166	   3582925 ns/op	 309.47 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=scalar  	     216	   2765144 ns/op	 400.99 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=swar    	     471	   1273323 ns/op	 870.79 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd    	     985	    615307 ns/op	1802.01 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1        	     100	   5008413 ns/op	 209.39 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=scalar        	      93	   6466328 ns/op	 162.18 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=swar          	     100	   5109158 ns/op	 205.26 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd          	     134	   4451510 ns/op	 235.59 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1   	      84	   7022157 ns/op	 289.28 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=scalar   	      66	   8606606 ns/op	 236.03 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=swar     	      99	   6085596 ns/op	 333.80 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd     	     127	   4694389 ns/op	 432.72 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv2         	     100	   5285626 ns/op	 198.38 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-dupok   	     469	   1275839 ns/op	 821.88 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv1-on-v2   	     465	   1288370 ns/op	 813.88 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-marshal 	      92	   7236857 ns/op	 144.89 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd-v2build   	     412	   1434147 ns/op	 731.15 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2    	      99	   5342443 ns/op	 226.42 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-dupok         	     446	   1327375 ns/op	 911.31 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1-on-v2         	     450	   1328575 ns/op	 910.49 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-marshal       	     100	   7076320 ns/op	 170.94 MB/s	         1.066 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd-v2build         	     408	   1455193 ns/op	 831.26 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2               	     172	   3447438 ns/op	 304.23 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-dupok         	     223	   2700886 ns/op	 388.33 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1-on-v2         	     212	   2753167 ns/op	 380.95 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-marshal       	      43	  18753444 ns/op	  55.93 MB/s	         2.016 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd-v2build         	      97	   5183493 ns/op	 202.34 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2          	     157	   3789709 ns/op	 435.43 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-dupok    	     202	   2944803 ns/op	 560.36 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1-on-v2    	     202	   2954474 ns/op	 558.53 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-marshal  	      44	  18162941 ns/op	  90.85 MB/s	         1.281 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd-v2build    	     100	   5189041 ns/op	 318.01 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2                 	     169	   3506502 ns/op	 299.15 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-dupok           	     210	   2847140 ns/op	 368.43 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1-on-v2           	     210	   2835471 ns/op	 369.95 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-marshal         	     100	   5892423 ns/op	 178.02 MB/s	         3.003 out/in
+BenchmarkCompare/doc=structs-min/impl=simd-v2build           	     136	   4343877 ns/op	 241.48 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2            	     151	   3937279 ns/op	 555.46 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-dupok      	     180	   3265008 ns/op	 669.83 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1-on-v2      	     186	   3232635 ns/op	 676.53 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-marshal    	      99	   5738703 ns/op	 381.09 MB/s	         1.440 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd-v2build      	     129	   4589100 ns/op	 476.56 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2        	     517	   1158142 ns/op	 909.65 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-dupok  	     536	   1131550 ns/op	 931.03 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1-on-v2  	     529	   1154474 ns/op	 912.54 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-marshal         	     326	   1813358 ns/op	 580.97 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd-v2build           	     985	    605517 ns/op	1739.84 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2            	     488	   1207404 ns/op	 918.33 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-dupok      	     517	   1163200 ns/op	 953.22 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1-on-v2      	     511	   1170045 ns/op	 947.65 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-marshal    	     316	   1845743 ns/op	 600.73 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd-v2build      	     963	    616993 ns/op	1797.09 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2                  	     164	   3616738 ns/op	 289.96 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-dupok            	     195	   3023063 ns/op	 346.91 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1-on-v2            	     198	   3031524 ns/op	 345.94 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-marshal          	     100	   5574848 ns/op	 188.12 MB/s	         2.730 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd-v2build            	     134	   4448663 ns/op	 235.74 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2             	     152	   3927261 ns/op	 517.25 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-dupok       	     176	   3412975 ns/op	 595.19 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1-on-v2       	     174	   3420368 ns/op	 593.91 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-marshal     	     100	   5477658 ns/op	 370.85 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd-v2build       	     126	   4746609 ns/op	 427.96 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv1         	     177	   3375468 ns/op	 310.65 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=scalar         	     175	   3400451 ns/op	 308.37 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=swar           	     291	   2063554 ns/op	 508.14 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd           	     412	   1456918 ns/op	 719.73 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1    	     154	   3866477 ns/op	 312.86 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=scalar    	     158	   3782387 ns/op	 319.81 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=swar      	     276	   2221575 ns/op	 544.50 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd      	     411	   1447414 ns/op	 835.73 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1    	     100	   5035148 ns/op	 208.30 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=scalar    	      85	   6871072 ns/op	 152.64 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=swar      	     100	   5480790 ns/op	 191.36 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd      	     121	   4901765 ns/op	 213.97 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1         	      92	   6209503 ns/op	 265.75 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=scalar         	      69	   8084245 ns/op	 204.12 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=swar           	      98	   6021482 ns/op	 274.05 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd           	     120	   5002719 ns/op	 329.85 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1                	     100	   5179770 ns/op	 202.51 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=scalar                	      97	   6269491 ns/op	 167.31 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=swar                  	     122	   4849331 ns/op	 216.31 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=simd                  	     141	   4203255 ns/op	 249.56 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1           	      79	   7497884 ns/op	 291.68 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=scalar           	      67	   8563927 ns/op	 255.37 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=swar             	     100	   5732747 ns/op	 381.49 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd             	     132	   4488598 ns/op	 487.23 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1       	     176	   3379511 ns/op	 311.73 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=scalar       	     231	   2587960 ns/op	 407.08 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=swar         	     499	   1215532 ns/op	 866.70 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd         	    1003	    597804 ns/op	1762.29 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1  	     170	   3518395 ns/op	 315.14 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=scalar  	     219	   2716448 ns/op	 408.18 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=swar    	     470	   1259338 ns/op	 880.46 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd    	    1010	    609717 ns/op	1818.53 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1        	     120	   4963295 ns/op	 211.30 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=scalar        	      92	   6478476 ns/op	 161.88 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=swar          	     100	   5143699 ns/op	 203.88 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd          	     133	   4470900 ns/op	 234.57 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1   	      85	   7080278 ns/op	 286.91 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=scalar   	      67	   8599795 ns/op	 236.21 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=swar     	      98	   5937568 ns/op	 342.12 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd     	     128	   4634338 ns/op	 438.33 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv2         	     100	   5318718 ns/op	 197.15 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-dupok   	     469	   1265836 ns/op	 828.37 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv1-on-v2   	     475	   1262097 ns/op	 830.83 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-marshal 	     100	   7140368 ns/op	 146.85 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd-v2build   	     421	   1407618 ns/op	 744.93 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2    	     111	   5357527 ns/op	 225.78 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-dupok         	     448	   1314851 ns/op	 919.99 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1-on-v2         	     460	   1331053 ns/op	 908.79 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-marshal       	      97	   6896080 ns/op	 175.41 MB/s	         1.066 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd-v2build         	     415	   1444574 ns/op	 837.37 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2               	     172	   3437784 ns/op	 305.09 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-dupok         	     225	   2628294 ns/op	 399.05 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1-on-v2         	     228	   2617218 ns/op	 400.74 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-marshal       	      48	  17183119 ns/op	  61.04 MB/s	         2.016 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd-v2build         	     120	   4996677 ns/op	 209.90 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2          	     159	   3732532 ns/op	 442.10 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-dupok    	     204	   2936310 ns/op	 561.98 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1-on-v2    	     204	   2941812 ns/op	 560.93 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-marshal  	      45	  17144821 ns/op	  96.25 MB/s	         1.281 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd-v2build    	     117	   5080143 ns/op	 324.83 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2                 	     172	   3424299 ns/op	 306.33 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-dupok           	     212	   2808337 ns/op	 373.52 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1-on-v2           	     213	   2764335 ns/op	 379.47 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-marshal         	     100	   5688318 ns/op	 184.41 MB/s	         3.003 out/in
+BenchmarkCompare/doc=structs-min/impl=simd-v2build           	     141	   4258321 ns/op	 246.33 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2            	     156	   3817512 ns/op	 572.88 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-dupok      	     194	   3103251 ns/op	 704.74 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1-on-v2      	     190	   3157815 ns/op	 692.56 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-marshal    	     100	   5712530 ns/op	 382.84 MB/s	         1.440 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd-v2build      	     132	   4575215 ns/op	 478.01 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2        	     510	   1162861 ns/op	 905.96 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-dupok  	     536	   1117390 ns/op	 942.82 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1-on-v2  	     531	   1123531 ns/op	 937.67 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-marshal         	     332	   1780428 ns/op	 591.71 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd-v2build           	    1020	    585428 ns/op	1799.54 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2            	     507	   1174880 ns/op	 943.75 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-dupok      	     528	   1133738 ns/op	 978.00 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1-on-v2      	     523	   1136911 ns/op	 975.27 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-marshal    	     333	   1768627 ns/op	 626.92 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd-v2build      	    1008	    593047 ns/op	1869.65 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2                  	     165	   3642694 ns/op	 287.90 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-dupok            	     195	   3025301 ns/op	 346.65 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1-on-v2            	     199	   3014380 ns/op	 347.91 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-marshal          	     100	   5473836 ns/op	 191.59 MB/s	         2.730 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd-v2build            	     134	   4435398 ns/op	 236.44 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2             	     154	   3848453 ns/op	 527.84 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-dupok       	     177	   3377694 ns/op	 601.41 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1-on-v2       	     177	   3352871 ns/op	 605.86 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-marshal     	     100	   5377288 ns/op	 377.77 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd-v2build       	     129	   4616214 ns/op	 440.05 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv1         	     177	   3333478 ns/op	 314.56 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=scalar         	     178	   3365309 ns/op	 311.59 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=swar           	     297	   2030458 ns/op	 516.43 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd           	     421	   1406564 ns/op	 745.49 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1    	     157	   3799292 ns/op	 318.39 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=scalar    	     162	   3680125 ns/op	 328.70 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=swar      	     283	   2110465 ns/op	 573.17 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd      	     415	   1437280 ns/op	 841.62 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1    	     121	   4943635 ns/op	 212.16 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=scalar    	      87	   6744707 ns/op	 155.50 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=swar      	     100	   5376713 ns/op	 195.07 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd      	     123	   4833904 ns/op	 216.97 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1         	      94	   6123017 ns/op	 269.50 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=scalar         	      68	   8111453 ns/op	 203.44 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=swar           	     100	   5947249 ns/op	 277.47 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd           	     100	   5085596 ns/op	 324.48 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1                	     100	   5207962 ns/op	 201.42 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=scalar                	      98	   6113239 ns/op	 171.59 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=swar                  	     126	   4765956 ns/op	 220.10 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-min/impl=simd                  	     144	   4171624 ns/op	 251.45 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1           	      78	   7660819 ns/op	 285.48 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=scalar           	      67	   8601017 ns/op	 254.27 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=swar             	     100	   5780693 ns/op	 378.33 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd             	     130	   4525230 ns/op	 483.29 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1       	     176	   3419090 ns/op	 308.12 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=scalar       	     232	   2579590 ns/op	 408.40 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=swar         	     495	   1194386 ns/op	 882.05 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd         	    1038	    592413 ns/op	1778.32 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1  	     170	   3514908 ns/op	 315.45 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=scalar  	     219	   2753299 ns/op	 402.71 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=swar    	     476	   1248015 ns/op	 888.44 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd    	    1022	    590180 ns/op	1878.73 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1        	     122	   4875326 ns/op	 215.11 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=scalar        	      92	   6403691 ns/op	 163.77 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=swar          	     120	   4986169 ns/op	 210.33 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd          	     136	   4365372 ns/op	 240.24 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1   	      85	   6881585 ns/op	 295.19 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=scalar   	      66	   8512226 ns/op	 238.64 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=swar     	     100	   5804198 ns/op	 349.98 MB/s	         0.9292 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd     	     129	   4614056 ns/op	 440.26 MB/s	         0.9292 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompare/doc=flat-min/impl=jsonv2         	     100	   5396185 ns/op	 194.32 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-dupok   	     469	   1263196 ns/op	 830.10 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv1-on-v2   	     477	   1269569 ns/op	 825.94 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=jsonv2-marshal 	     100	   6822574 ns/op	 153.69 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-min/impl=simd-v2build   	     428	   1399444 ns/op	 749.29 MB/s	         1.230 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2    	      97	   5364942 ns/op	 225.47 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-dupok         	     439	   1356531 ns/op	 891.72 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv1-on-v2         	     442	   1349719 ns/op	 896.22 MB/s	         1.067 out/in
+BenchmarkCompare/doc=flat-indented/impl=jsonv2-marshal       	     100	   7183851 ns/op	 168.38 MB/s	         1.066 out/in
+BenchmarkCompare/doc=flat-indented/impl=simd-v2build         	     396	   1501821 ns/op	 805.45 MB/s	         1.067 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2               	     165	   3547931 ns/op	 295.62 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-dupok         	     230	   2605660 ns/op	 402.52 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv1-on-v2         	     229	   2605101 ns/op	 402.60 MB/s	         2.019 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=jsonv2-marshal       	      50	  17112704 ns/op	  61.29 MB/s	         2.016 out/in
+BenchmarkCompare/doc=keyarrays-min/impl=simd-v2build         	     122	   4895562 ns/op	 214.24 MB/s	         1.357 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2          	     163	   3642301 ns/op	 453.05 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-dupok    	     202	   2945495 ns/op	 560.23 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv1-on-v2    	     208	   2870454 ns/op	 574.88 MB/s	         1.283 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=jsonv2-marshal  	      46	  18152370 ns/op	  90.91 MB/s	         1.281 out/in
+BenchmarkCompare/doc=keyarrays-indented/impl=simd-v2build    	     100	   5076427 ns/op	 325.06 MB/s	         0.8622 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2                 	     174	   3411599 ns/op	 307.47 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-dupok           	     216	   2746480 ns/op	 381.93 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv1-on-v2           	     219	   2720593 ns/op	 385.57 MB/s	         3.005 out/in
+BenchmarkCompare/doc=structs-min/impl=jsonv2-marshal         	     100	   5697428 ns/op	 184.11 MB/s	         3.003 out/in
+BenchmarkCompare/doc=structs-min/impl=simd-v2build           	     136	   4357956 ns/op	 240.70 MB/s	         1.919 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2            	     158	   3776440 ns/op	 579.11 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-dupok      	     192	   3112676 ns/op	 702.61 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv1-on-v2      	     192	   3123089 ns/op	 700.26 MB/s	         1.441 out/in
+BenchmarkCompare/doc=structs-indented/impl=jsonv2-marshal    	     100	   5727643 ns/op	 381.83 MB/s	         1.440 out/in
+BenchmarkCompare/doc=structs-indented/impl=simd-v2build      	     126	   4686756 ns/op	 466.63 MB/s	         0.9205 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2        	     517	   1156955 ns/op	 910.58 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-dupok  	     534	   1118473 ns/op	 941.91 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv1-on-v2  	     531	   1122078 ns/op	 938.89 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=jsonv2-marshal         	     331	   1777424 ns/op	 592.71 MB/s	         1.097 out/in
+BenchmarkCompare/doc=structs-embedded-min/impl=simd-v2build           	     968	    603417 ns/op	1745.90 MB/s	         1.104 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2            	     508	   1175964 ns/op	 942.88 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-dupok      	     514	   1224671 ns/op	 905.38 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv1-on-v2      	     470	   1246586 ns/op	 889.46 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=jsonv2-marshal    	     319	   1852633 ns/op	 598.49 MB/s	         1.042 out/in
+BenchmarkCompare/doc=structs-embedded-indented/impl=simd-v2build      	     944	    621506 ns/op	1784.04 MB/s	         1.049 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2                  	     164	   3633068 ns/op	 288.66 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-dupok            	     189	   3156397 ns/op	 332.25 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv1-on-v2            	     189	   3111005 ns/op	 337.10 MB/s	         2.732 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=jsonv2-marshal          	     100	   5461044 ns/op	 192.04 MB/s	         2.730 out/in
+BenchmarkCompare/doc=structs-unicode-min/impl=simd-v2build            	     132	   4554029 ns/op	 230.28 MB/s	         1.800 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2             	     146	   4069245 ns/op	 499.20 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-dupok       	     172	   3508462 ns/op	 578.99 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv1-on-v2       	     169	   3526803 ns/op	 575.98 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=jsonv2-marshal     	     100	   5699242 ns/op	 356.43 MB/s	         1.410 out/in
+BenchmarkCompare/doc=structs-unicode-indented/impl=simd-v2build       	     122	   4865036 ns/op	 417.55 MB/s	         0.9292 out/in
+PASS

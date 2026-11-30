@@ -1,0 +1,90 @@
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkFormat/file/citm_catalog         	     148	   4007291 ns/op	 431.02 MB/s	         0.5480 out/in
+BenchmarkFormat/file/twitter              	     426	   1389783 ns/op	 454.40 MB/s	         1.145 out/in
+BenchmarkFormat/nested/indented           	      13	  41419485 ns/op	 262.59 MB/s	         0.8354 out/in
+BenchmarkFormat/nested/min                	      18	  32089293 ns/op	 130.85 MB/s	         2.164 out/in
+BenchmarkFormat/numbers/indented          	       9	  61959056 ns/op	 108.66 MB/s	         0.9902 out/in
+BenchmarkFormat/numbers/min               	       9	  58954018 ns/op	  71.15 MB/s	         1.589 out/in
+BenchmarkFormat/records/indented          	      26	  22494475 ns/op	 317.75 MB/s	         1.020 out/in
+BenchmarkFormat/records/min               	      26	  19334858 ns/op	 216.93 MB/s	         1.738 out/in
+BenchmarkFormat/text/indented             	      48	  10574670 ns/op	 425.62 MB/s	         1.044 out/in
+BenchmarkFormat/text/min                  	      58	  10072981 ns/op	 416.40 MB/s	         1.120 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkFormat/file/citm_catalog         	     141	   4208413 ns/op	 410.42 MB/s	         0.5480 out/in
+BenchmarkFormat/file/twitter              	     416	   1426595 ns/op	 442.67 MB/s	         1.145 out/in
+BenchmarkFormat/nested/indented           	      13	  42564320 ns/op	 255.52 MB/s	         0.8354 out/in
+BenchmarkFormat/nested/min                	      18	  32679914 ns/op	 128.48 MB/s	         2.164 out/in
+BenchmarkFormat/numbers/indented          	       8	  64388078 ns/op	 104.56 MB/s	         0.9902 out/in
+BenchmarkFormat/numbers/min               	       9	  61449113 ns/op	  68.26 MB/s	         1.589 out/in
+BenchmarkFormat/records/indented          	      22	  23436498 ns/op	 304.98 MB/s	         1.020 out/in
+BenchmarkFormat/records/min               	      25	  20135275 ns/op	 208.31 MB/s	         1.738 out/in
+BenchmarkFormat/text/indented             	      45	  11141227 ns/op	 403.98 MB/s	         1.044 out/in
+BenchmarkFormat/text/min                  	      48	  10703246 ns/op	 391.88 MB/s	         1.120 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkFormat/file/citm_catalog         	     148	   4045310 ns/op	 426.96 MB/s	         0.5480 out/in
+BenchmarkFormat/file/twitter              	     402	   1474715 ns/op	 428.23 MB/s	         1.145 out/in
+BenchmarkFormat/nested/indented           	      12	  44095369 ns/op	 246.65 MB/s	         0.8354 out/in
+BenchmarkFormat/nested/min                	      18	  32438245 ns/op	 129.44 MB/s	         2.164 out/in
+BenchmarkFormat/numbers/indented          	       8	  63780389 ns/op	 105.56 MB/s	         0.9902 out/in
+BenchmarkFormat/numbers/min               	       9	  60905627 ns/op	  68.87 MB/s	         1.589 out/in
+BenchmarkFormat/records/indented          	      22	  23258828 ns/op	 307.31 MB/s	         1.020 out/in
+BenchmarkFormat/records/min               	      26	  19597561 ns/op	 214.03 MB/s	         1.738 out/in
+BenchmarkFormat/text/indented             	      48	  10667371 ns/op	 421.92 MB/s	         1.044 out/in
+BenchmarkFormat/text/min                  	      58	  10155943 ns/op	 413.00 MB/s	         1.120 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkFormat/file/citm_catalog         	     151	   3955025 ns/op	 436.71 MB/s	         0.5480 out/in
+BenchmarkFormat/file/twitter              	     445	   1337889 ns/op	 472.02 MB/s	         1.145 out/in
+BenchmarkFormat/nested/indented           	      14	  40093391 ns/op	 271.27 MB/s	         0.8354 out/in
+BenchmarkFormat/nested/min                	      18	  31382746 ns/op	 133.80 MB/s	         2.164 out/in
+BenchmarkFormat/numbers/indented          	       9	  62035331 ns/op	 108.53 MB/s	         0.9902 out/in
+BenchmarkFormat/numbers/min               	       9	  59517595 ns/op	  70.47 MB/s	         1.589 out/in
+BenchmarkFormat/records/indented          	      26	  22444804 ns/op	 318.46 MB/s	         1.020 out/in
+BenchmarkFormat/records/min               	      26	  19278472 ns/op	 217.57 MB/s	         1.738 out/in
+BenchmarkFormat/text/indented             	      48	  10576991 ns/op	 425.53 MB/s	         1.044 out/in
+BenchmarkFormat/text/min                  	      50	  10235140 ns/op	 409.81 MB/s	         1.120 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkFormat/file/citm_catalog         	     151	   3953011 ns/op	 436.93 MB/s	         0.5480 out/in
+BenchmarkFormat/file/twitter              	     444	   1341832 ns/op	 470.64 MB/s	         1.145 out/in
+BenchmarkFormat/nested/indented           	      14	  40026772 ns/op	 271.72 MB/s	         0.8354 out/in
+BenchmarkFormat/nested/min                	      19	  31048856 ns/op	 135.23 MB/s	         2.164 out/in
+BenchmarkFormat/numbers/indented          	       9	  61181120 ns/op	 110.05 MB/s	         0.9902 out/in
+BenchmarkFormat/numbers/min               	       9	  58492318 ns/op	  71.71 MB/s	         1.589 out/in
+BenchmarkFormat/records/indented          	      24	  22488690 ns/op	 317.84 MB/s	         1.020 out/in
+BenchmarkFormat/records/min               	      27	  19202864 ns/op	 218.42 MB/s	         1.738 out/in
+BenchmarkFormat/text/indented             	      48	  10430148 ns/op	 431.52 MB/s	         1.044 out/in
+BenchmarkFormat/text/min                  	      50	  10027424 ns/op	 418.30 MB/s	         1.120 out/in
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkFormat/file/citm_catalog         	     151	   3944476 ns/op	 437.88 MB/s	         0.5480 out/in
+BenchmarkFormat/file/twitter              	     444	   1338414 ns/op	 471.84 MB/s	         1.145 out/in
+BenchmarkFormat/nested/indented           	      13	  40384923 ns/op	 269.31 MB/s	         0.8354 out/in
+BenchmarkFormat/nested/min                	      18	  31213838 ns/op	 134.52 MB/s	         2.164 out/in
+BenchmarkFormat/numbers/indented          	       9	  61047649 ns/op	 110.29 MB/s	         0.9902 out/in
+BenchmarkFormat/numbers/min               	       9	  58215751 ns/op	  72.05 MB/s	         1.589 out/in
+BenchmarkFormat/records/indented          	      26	  22357725 ns/op	 319.70 MB/s	         1.020 out/in
+BenchmarkFormat/records/min               	      31	  19170880 ns/op	 218.79 MB/s	         1.738 out/in
+BenchmarkFormat/text/indented             	      57	  10401605 ns/op	 432.70 MB/s	         1.044 out/in
+BenchmarkFormat/text/min                  	      60	   9976965 ns/op	 420.41 MB/s	         1.120 out/in
+PASS

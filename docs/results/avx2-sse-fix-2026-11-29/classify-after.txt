@@ -1,0 +1,42 @@
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkClassify/generic         	   19004	     31577 ns/op	1037.73 MB/s
+BenchmarkClassify/avx2            	  211550	      2710 ns/op	12092.27 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkClassify/generic         	   18944	     31950 ns/op	1025.59 MB/s
+BenchmarkClassify/avx2            	  213434	      2748 ns/op	11923.72 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkClassify/avx2         	  207295	      2836 ns/op	11552.41 MB/s
+BenchmarkClassify/generic      	   17796	     33720 ns/op	 971.77 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkClassify/generic         	   18700	     32117 ns/op	1020.27 MB/s
+BenchmarkClassify/avx2            	  204282	      2799 ns/op	11708.28 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkClassify/generic         	   18592	     32702 ns/op	1002.00 MB/s
+BenchmarkClassify/avx2            	  202532	      2821 ns/op	11614.13 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkClassify/generic         	   18182	     33060 ns/op	 991.16 MB/s
+BenchmarkClassify/avx2            	  204196	      2858 ns/op	11465.20 MB/s
+PASS

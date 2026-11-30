@@ -1,0 +1,210 @@
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompareStage1/doc=flat-min/impl=scalar         	     258	   2303544 ns/op	 455.20 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=swar           	     652	    908096 ns/op	1154.71 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=simd           	    2101	    286685 ns/op	3657.61 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=scalar    	     224	   2640919 ns/op	 458.04 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=swar      	     588	   1023440 ns/op	1181.94 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=simd      	    1987	    304452 ns/op	3973.20 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=scalar    	     253	   2380087 ns/op	 440.67 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=swar      	     626	    957218 ns/op	1095.70 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=simd      	    1747	    336734 ns/op	3114.69 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=scalar         	     163	   3674996 ns/op	 449.02 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=swar           	     422	   1419769 ns/op	1162.27 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=simd           	    1364	    442596 ns/op	3728.37 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=scalar                	     254	   2374718 ns/op	 441.73 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=swar                  	     612	    977992 ns/op	1072.58 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=simd                  	    1670	    356693 ns/op	2940.83 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=scalar           	     123	   4838275 ns/op	 452.02 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=swar             	     316	   1892944 ns/op	1155.34 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=simd             	    1000	    594472 ns/op	3678.87 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=scalar       	     243	   2443060 ns/op	 431.22 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=swar         	     582	   1036345 ns/op	1016.56 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=simd         	    1449	    411217 ns/op	2561.91 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=scalar  	     232	   2560904 ns/op	 432.97 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=swar    	     553	   1074076 ns/op	1032.32 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=simd    	    1423	    419820 ns/op	2641.11 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=scalar        	     249	   2386682 ns/op	 439.40 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=swar          	     620	    968165 ns/op	1083.20 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=simd          	    1735	    349723 ns/op	2998.72 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=scalar   	     133	   4480611 ns/op	 453.37 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=swar     	     338	   1746681 ns/op	1162.99 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=simd     	    1094	    547591 ns/op	3709.66 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompareStage1/doc=flat-min/impl=scalar         	     255	   2350762 ns/op	 446.06 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=swar           	     643	    927473 ns/op	1130.58 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=simd           	    2001	    298615 ns/op	3511.49 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=scalar    	     225	   2627479 ns/op	 460.38 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=swar      	     571	   1051218 ns/op	1150.71 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=simd      	    1873	    322786 ns/op	3747.52 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=scalar    	     248	   2369017 ns/op	 442.72 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=swar      	     615	    982729 ns/op	1067.25 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=simd      	    1722	    352256 ns/op	2977.44 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=scalar         	     162	   3680563 ns/op	 448.35 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=swar           	     411	   1482481 ns/op	1113.11 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=simd           	    1310	    467333 ns/op	3531.02 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=scalar                	     250	   2400304 ns/op	 437.02 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=swar                  	     596	    999536 ns/op	1049.46 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=simd                  	    1600	    375131 ns/op	2796.29 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=scalar           	     124	   4788280 ns/op	 456.74 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=swar             	     309	   1931129 ns/op	1132.49 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=simd             	     987	    616856 ns/op	3545.37 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=scalar       	     242	   2450957 ns/op	 429.83 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=swar         	     556	   1076999 ns/op	 978.18 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=simd         	    1359	    445475 ns/op	2364.90 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=scalar  	     228	   2590578 ns/op	 428.01 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=swar    	     536	   1117400 ns/op	 992.30 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=simd    	    1329	    454264 ns/op	2440.85 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=scalar        	     250	   2398532 ns/op	 437.23 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=swar          	     603	    991851 ns/op	1057.34 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=simd          	    1645	    361162 ns/op	2903.74 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=scalar   	     133	   4498216 ns/op	 451.60 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=swar     	     332	   1782885 ns/op	1139.38 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=simd     	    1065	    571283 ns/op	3555.81 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompareStage1/doc=flat-min/impl=scalar         	     252	   2364240 ns/op	 443.52 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=swar           	     622	    940105 ns/op	1115.39 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=simd           	    2017	    303493 ns/op	3455.05 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=scalar    	     224	   2675076 ns/op	 452.19 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=swar      	     566	   1051936 ns/op	1149.93 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=simd      	    1860	    322819 ns/op	3747.14 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=scalar    	     249	   2386801 ns/op	 439.43 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=swar      	     612	    984886 ns/op	1064.92 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=simd      	    1669	    353938 ns/op	2963.30 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=scalar         	     165	   3648246 ns/op	 452.32 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=swar           	     417	   1450305 ns/op	1137.80 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=simd           	    1315	    455391 ns/op	3623.62 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=scalar                	     253	   2360053 ns/op	 444.47 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=swar                  	     610	    988615 ns/op	1061.05 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=simd                  	    1641	    371054 ns/op	2827.01 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=scalar           	     126	   4754422 ns/op	 459.99 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=swar             	     313	   1935315 ns/op	1130.04 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=simd             	     933	    638870 ns/op	3423.21 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=scalar       	     237	   2508634 ns/op	 419.95 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=swar         	     541	   1090831 ns/op	 965.78 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=simd         	    1351	    449139 ns/op	2345.61 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=scalar  	     230	   2603263 ns/op	 425.92 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=swar    	     549	   1108588 ns/op	1000.18 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=simd    	    1356	    448329 ns/op	2473.16 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=scalar        	     252	   2373180 ns/op	 441.90 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=swar          	     618	    978955 ns/op	1071.26 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=simd          	    1663	    355809 ns/op	2947.43 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=scalar   	     133	   4507600 ns/op	 450.66 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=swar     	     333	   1786192 ns/op	1137.27 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=simd     	    1042	    572728 ns/op	3546.84 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompareStage1/doc=flat-min/impl=scalar         	     262	   2305754 ns/op	 454.77 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=swar           	     648	    924792 ns/op	1133.86 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=simd           	    1939	    304901 ns/op	3439.09 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=scalar    	     224	   2647029 ns/op	 456.98 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=swar      	     571	   1055364 ns/op	1146.19 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=simd      	    1863	    318056 ns/op	3803.26 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=scalar    	     255	   2366253 ns/op	 443.24 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=swar      	     621	    976561 ns/op	1074.00 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=simd      	    1678	    344059 ns/op	3048.38 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=scalar         	     166	   3597398 ns/op	 458.71 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=swar           	     420	   1429383 ns/op	1154.46 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=simd           	    1299	    458588 ns/op	3598.35 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=scalar                	     254	   2346944 ns/op	 446.95 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=swar                  	     614	    977648 ns/op	1072.96 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=simd                  	    1623	    367929 ns/op	2851.02 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=scalar           	     121	   4909994 ns/op	 445.42 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=swar             	     312	   1917674 ns/op	1140.44 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=simd             	     998	    619048 ns/op	3532.82 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=scalar       	     242	   2465626 ns/op	 427.28 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=swar         	     558	   1068611 ns/op	 985.86 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=simd         	    1364	    439683 ns/op	2396.05 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=scalar  	     231	   2579864 ns/op	 429.79 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=swar    	     537	   1114616 ns/op	 994.77 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=simd    	    1326	    448840 ns/op	2470.35 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=scalar        	     253	   2382788 ns/op	 440.12 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=swar          	     601	   1003478 ns/op	1045.09 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=simd          	    1617	    361590 ns/op	2900.30 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=scalar   	     134	   4464499 ns/op	 455.01 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=swar     	     326	   1815890 ns/op	1118.67 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=simd     	    1045	    575170 ns/op	3531.78 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompareStage1/doc=flat-min/impl=scalar         	     265	   2255403 ns/op	 464.92 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=swar           	     662	    905313 ns/op	1158.25 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=simd           	    2042	    297415 ns/op	3525.66 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=scalar    	     228	   2653667 ns/op	 455.84 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=swar      	     583	   1048721 ns/op	1153.45 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=simd      	    1849	    322213 ns/op	3754.18 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=scalar    	     256	   2343446 ns/op	 447.56 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=swar      	     608	    973129 ns/op	1077.78 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=simd      	    1711	    344364 ns/op	3045.68 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=scalar         	     169	   3539258 ns/op	 466.25 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=swar           	     422	   1412518 ns/op	1168.24 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=simd           	    1336	    447402 ns/op	3688.32 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=scalar                	     258	   2323857 ns/op	 451.39 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=swar                  	     621	    965585 ns/op	1086.36 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=simd                  	    1622	    363952 ns/op	2882.18 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=scalar           	     124	   4764419 ns/op	 459.02 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=swar             	     320	   1877424 ns/op	1164.89 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=simd             	     990	    598044 ns/op	3656.89 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=scalar       	     250	   2388956 ns/op	 440.99 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=swar         	     577	   1039990 ns/op	1012.99 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=simd         	    1393	    434399 ns/op	2425.19 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=scalar  	     225	   2645406 ns/op	 419.14 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=swar    	     534	   1123277 ns/op	 987.10 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=simd    	    1276	    462948 ns/op	2395.06 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=scalar        	     253	   2355339 ns/op	 445.25 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=swar          	     616	    975648 ns/op	1074.90 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=simd          	    1615	    360370 ns/op	2910.12 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=scalar   	     132	   4548969 ns/op	 446.56 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=swar     	     326	   1826076 ns/op	1112.43 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=simd     	    1014	    589942 ns/op	3443.35 MB/s
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/paulourio/go-jsonfmt
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+BenchmarkCompareStage1/doc=flat-min/impl=scalar         	     253	   2353123 ns/op	 445.61 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=swar           	     663	    912095 ns/op	1149.64 MB/s
+BenchmarkCompareStage1/doc=flat-min/impl=simd           	    1994	    296017 ns/op	3542.30 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=scalar    	     226	   2670505 ns/op	 452.97 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=swar      	     562	   1046920 ns/op	1155.44 MB/s
+BenchmarkCompareStage1/doc=flat-indented/impl=simd      	    1795	    329082 ns/op	3675.83 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=scalar    	     250	   2408564 ns/op	 435.46 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=swar      	     604	    992990 ns/op	1056.23 MB/s
+BenchmarkCompareStage1/doc=keyarrays-min/impl=simd      	    1675	    359697 ns/op	2915.85 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=scalar         	     162	   3684041 ns/op	 447.92 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=swar           	     399	   1468166 ns/op	1123.96 MB/s
+BenchmarkCompareStage1/doc=keyarrays-indented/impl=simd           	    1342	    454759 ns/op	3628.65 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=scalar                	     250	   2369261 ns/op	 442.74 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=swar                  	     578	   1015184 ns/op	1033.28 MB/s
+BenchmarkCompareStage1/doc=structs-min/impl=simd                  	    1620	    371425 ns/op	2824.19 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=scalar           	     122	   4869975 ns/op	 449.08 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=swar             	     304	   1957889 ns/op	1117.01 MB/s
+BenchmarkCompareStage1/doc=structs-indented/impl=simd             	    1002	    625800 ns/op	3494.71 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=scalar       	     242	   2473852 ns/op	 425.86 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=swar         	     548	   1086828 ns/op	 969.34 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-min/impl=simd         	    1366	    432390 ns/op	2436.46 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=scalar  	     235	   2557779 ns/op	 433.50 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=swar    	     546	   1126459 ns/op	 984.32 MB/s
+BenchmarkCompareStage1/doc=structs-embedded-indented/impl=simd    	    1285	    451915 ns/op	2453.54 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=scalar        	     248	   2405012 ns/op	 436.06 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=swar          	     598	   1008989 ns/op	1039.38 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-min/impl=simd          	    1641	    367828 ns/op	2851.11 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=scalar   	     130	   4526671 ns/op	 448.76 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=swar     	     339	   1807401 ns/op	1123.92 MB/s
+BenchmarkCompareStage1/doc=structs-unicode-indented/impl=simd     	    1006	    574195 ns/op	3537.78 MB/s
+PASS

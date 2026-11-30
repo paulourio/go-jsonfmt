@@ -1,0 +1,16 @@
+cpu0  41.4%	cpu1  44.2%	cpu2  41.8%	cpu3  36.8%	cpu4  39.8%	cpu5  36.0%	cpu6  36.3%	cpu7  45.3%
+cpu8  40.5%	cpu10   4.0%	cpu12   4.0%	cpu13   2.5%	cpu14  41.7%	cpu15  46.7%	cpu16  29.0%	cpu17  33.8%
+cpu18  21.8%	cpu19  16.1%	cpu20  26.0%	cpu21  23.2%	cpu22  47.4%	cpu23  19.7%	cpu24  46.8%	cpu25  50.2%
+cpu26  52.9%	cpu27  67.2%	cpu28  40.7%	cpu29  59.2%	cpu30  70.1%	cpu31  49.6%		
+
+some avg10=0.11 avg60=0.18 avg300=0.49 total=23286545648
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+    PID %CPU PSR COMMAND
+3150106  240  16 qemu-system-x86
+1717914  210   4 vet
+1717919  120   8 compile
+3605465 18.1  24 plasmashell
+1717477 15.4   6 go
+   4371 12.5  20 kwin_wayland
+1713732  9.1  12 claude

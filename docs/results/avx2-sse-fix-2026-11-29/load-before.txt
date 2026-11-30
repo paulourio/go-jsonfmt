@@ -1,0 +1,16 @@
+cpu0   6.5%	cpu1   3.9%	cpu2  16.6%	cpu3   1.0%	cpu4   7.0%	cpu5   9.0%	cpu6  10.5%	cpu7  17.5%
+cpu8  14.9%	cpu10  37.3%	cpu12  17.3%	cpu13   9.0%	cpu14  11.0%	cpu15   3.5%	cpu16  23.5%	cpu17  24.5%
+cpu18  17.2%	cpu19  23.1%	cpu20  33.8%	cpu21  22.6%	cpu22  27.2%	cpu23  22.4%	cpu24  29.9%	cpu25  19.9%
+cpu26  26.7%	cpu27  29.1%	cpu28  36.3%	cpu29  36.4%	cpu30  49.8%	cpu31  29.5%		
+
+some avg10=0.00 avg60=0.28 avg300=0.72 total=22569743340
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+    PID %CPU PSR COMMAND
+3150106  232  19 qemu-system-x86
+ 242794  130  26 linter.test
+ 242795  105  14 analysis.test
+3904902 22.7  21 chrome
+3605465 18.7  28 plasmashell
+   4371 12.4  22 kwin_wayland
+3818707 12.3  31 chrome
