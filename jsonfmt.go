@@ -89,7 +89,7 @@ type Options struct {
 	// disables tables. 0 to 254.
 	MaxTableRowComplexity int
 	// MaxKeyPadding is the largest difference between key widths in an
-	// expanded object for its values to be aligned, 0 to 1<<20.
+	// expanded or table object for its values to be aligned, 0 to 1<<20.
 	// FracturedJson calls it MaxPropNamePadding.
 	MaxKeyPadding int
 	// MaxOutputRatio bounds the output of each document to this many times

@@ -72,8 +72,8 @@ func (p *printer) reserve(dst []byte, w int) []byte {
 	if cap(dst)-len(dst) >= w {
 		return dst
 	}
-	// w <= satWidth, so 2*w fits a uint on 32-bit platforms, and
-	// limitAt >= len(dst).
+	// On 64-bit platforms w <= MaxInputSize, so 2*uint(w) does not overflow,
+	// and limitAt >= len(dst).
 	return slices.Grow(dst, int(min(2*uint(w), uint(p.limitAt-len(dst)))))
 }
 
@@ -183,7 +183,7 @@ func (p *printer) members(i, level int) {
 // they should not be aligned.
 func (p *printer) alignedKeyWidth(i int) int {
 	t := &p.tape[i]
-	lo, hi := satWidth, 0
+	lo, hi := math.MaxInt, 0
 	for j := i + 1; j < int(t.n); j = p.skip(j + 1) {
 		w := int(p.tape[j].width)
 		lo, hi = min(lo, w), max(hi, w)
@@ -222,19 +222,22 @@ func (p *printer) compact(i, level int) bool {
 		return false
 	}
 	avail := o.Width - p.indentW(level+1)
+	if avail < 0 {
+		return false
+	}
 	rowItems := max(1, o.MinCompactArrayRowItems)
 	tmpl, aligned := p.elementTemplate(i, avail, avail/rowItems-2)
 	itemW := tmpl.width
 	if !aligned {
 		// Packed at natural widths: every element, with its comma, must fit
 		// a line by itself, or a long element would run past Width.
-		if !p.elementsFit(i, avail) {
+		var ok bool
+		if itemW, ok = p.elementsFit(i, avail); !ok {
 			return false
 		}
-		itemW = (int(t.width) - 2) / t.count() // average, separators included
 	}
 	// (itemW+2) * rowItems > avail, written to avoid overflow.
-	if avail < 0 || itemW+2 > avail/rowItems {
+	if itemW+2 > avail/rowItems {
 		return false
 	}
 
@@ -271,17 +274,22 @@ func (p *printer) compact(i, level int) bool {
 }
 
 // elementsFit reports whether every element of array i, with the comma
-// after it, is at most avail wide.
-func (p *printer) elementsFit(i, avail int) bool {
+// after it, is at most avail wide, and returns their exact average width
+// (without separators), avoiding the tape's saturated width and count.
+func (p *printer) elementsFit(i, avail int) (avgW int, ok bool) {
 	end := int(p.tape[i].n)
+	sum, n := 0, 0
 	for j := i + 1; j < end; {
 		next := p.skip(j)
-		if int(p.tape[j].width)+btoi(next < end) > avail {
-			return false
+		w := int(p.tape[j].width)
+		if w+btoi(next < end) > avail {
+			return 0, false
 		}
+		sum += w
+		n++
 		j = next
 	}
-	return true
+	return sum / n, true
 }
 
 // template describes how to align a set of sibling values: as one column

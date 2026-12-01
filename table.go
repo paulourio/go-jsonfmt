@@ -2,6 +2,7 @@ package jsonfmt
 
 import (
 	"bytes"
+	"math"
 	"unsafe"
 )
 
@@ -91,17 +92,25 @@ func numberParts(s []byte) (intW, fracW int, exp bool) {
 	return intW, len(s) - intW, false
 }
 
+// colIndexThreshold is the column count above which findColumn switches from
+// a linear scan to a hash map, keeping wide tables linear in the input while
+// avoiding map overhead for typical tables.
+const colIndexThreshold = 32
+
 // rowShape is the column layout shared by the rows of one table or compact
 // array, or by the values of one nested column. columns builds it, and it is
 // read-only afterwards: row writes any row of it, in any order.
 type rowShape struct {
-	rows   []uint32 // tape index of each row
-	cols   []column
-	slots  []slot   // the members of every row, row by row
-	starts []uint32 // index in slots of each row's first member
-	pad    bool     // rows get bracket padding (some row nests containers)
-	width  int      // width of every row
-	depth  int      // levels of nested shapes below this one
+	rows      []uint32 // tape index of each row
+	cols      []column
+	colIdx    map[string]int // key -> first column index when len(cols) > colIndexThreshold
+	colIdxCap int            // high-water entry count of colIdx, for releaseShapes
+	slots     []slot         // the members of every row, row by row
+	starts    []uint32       // index in slots of each row's first member
+	pad       bool           // rows get bracket padding (some row nests containers)
+	width     int            // width of every row
+	minW      int            // monotonic lower bound on flat rowWidth during measure
+	depth     int            // levels of nested shapes below this one
 }
 
 // slot places one row member in its column.
@@ -133,6 +142,19 @@ func (sh *rowShape) rowWidth() int {
 	return w
 }
 
+// addCol appends a column to sh and advances its minimum flat row width.
+func (sh *rowShape) addCol(key, keyW int) int {
+	if len(sh.cols) > 0 {
+		sh.minW += 2 // ", " before this column
+	}
+	sh.minW++ // every column receives at least one value of width >= 1
+	if key >= 0 {
+		sh.minW += keyW + 2 // `"key": `
+	}
+	sh.cols = append(sh.cols, newColumn(key, keyW))
+	return len(sh.cols) - 1
+}
+
 // newShape returns an empty shape from the printer's pool.
 func (p *printer) newShape() *rowShape {
 	if p.nshapes == len(p.shapes) {
@@ -141,16 +163,36 @@ func (p *printer) newShape() *rowShape {
 	sh := p.shapes[p.nshapes]
 	p.nshapes++
 	sh.rows, sh.cols, sh.slots, sh.starts = sh.rows[:0], sh.cols[:0], sh.slots[:0], sh.starts[:0]
-	sh.pad, sh.width, sh.depth = false, 0, 0
+	if len(sh.colIdx) > 0 {
+		clear(sh.colIdx)
+	}
+	sh.pad, sh.width, sh.minW, sh.depth = false, 0, 0, 0
 	return sh
 }
 
-// releaseShapes drops any shape whose slots grew beyond keep bytes.
+// releaseShapes clears references to the last document's source bytes and
+// drops any shape—or the whole pool—whose retained buffers exceed keep bytes.
 func (p *printer) releaseShapes(keep int) {
+	total := cap(p.shapes) * int(unsafe.Sizeof((*rowShape)(nil)))
 	for _, sh := range p.shapes {
-		if cap(sh.slots)*int(unsafe.Sizeof(slot{})) > keep {
-			*sh = rowShape{}
+		if len(sh.colIdx) > 0 {
+			clear(sh.colIdx)
 		}
+		n := int(unsafe.Sizeof(rowShape{})) +
+			cap(sh.rows)*int(unsafe.Sizeof(uint32(0))) +
+			cap(sh.cols)*int(unsafe.Sizeof(column{})) +
+			cap(sh.slots)*int(unsafe.Sizeof(slot{})) +
+			cap(sh.starts)*int(unsafe.Sizeof(uint32(0))) +
+			sh.colIdxCap*32
+		if n > keep {
+			*sh = rowShape{}
+			n = int(unsafe.Sizeof(rowShape{}))
+		}
+		total += n
+	}
+	if total > keep {
+		clear(p.shapes)
+		p.shapes = nil
 	}
 }
 
@@ -166,12 +208,20 @@ func (p *printer) table(i, level int) bool {
 	object := t.kind() == kindObject
 	keyW := 0
 	if object {
+		lo := math.MaxInt
 		for j := i + 1; j < int(t.n); j = p.skip(j + 1) {
-			keyW = max(keyW, int(p.tape[j].width))
+			w := int(p.tape[j].width)
+			lo, keyW = min(lo, w), max(keyW, w)
+		}
+		if keyW-lo > o.MaxKeyPadding {
+			return false
 		}
 	}
 	used := p.indentW(level+1) + btoi(object)*(keyW+2)
 	avail := o.Width - used - 1 // trailing comma
+	if avail < 2 {
+		return false
+	}
 	sh, ok := p.columns(i, o.MaxTableRowComplexity, avail, avail)
 	if !ok || sh.width > avail {
 		return false
@@ -246,11 +296,17 @@ func (p *printer) measure(sh *rowShape, limit, avail, depth int) bool {
 	if widest < 0 {
 		return false
 	}
-	p.seedColumns(sh, widest, rowKind)
+	sh.minW = 2 + 2*btoi(sh.pad)
+	if !p.seedColumns(sh, widest, rowKind, avail) {
+		return false
+	}
 	for _, j := range sh.rows {
-		if !p.mapRow(sh, int(j), rowKind) {
+		if !p.mapRow(sh, int(j), rowKind, avail) {
 			return false
 		}
+	}
+	if sh.rowWidth() > avail {
+		return false
 	}
 	if depth > 0 {
 		p.nestColumns(sh, limit, avail, depth-1)
@@ -259,23 +315,28 @@ func (p *printer) measure(sh *rowShape, limit, avail, depth int) bool {
 	return true
 }
 
-// seedColumns creates one column per member of row j, the widest row.
-func (p *printer) seedColumns(sh *rowShape, j int, k kind) {
+// seedColumns creates one column per member of row j, the widest row. It
+// stops early and reports false if the minimum row width already exceeds avail.
+func (p *printer) seedColumns(sh *rowShape, j int, k kind, avail int) bool {
 	r := &p.tape[j]
 	for m := j + 1; m < int(r.n); m = p.skip(m) {
 		if k == kindObject {
-			sh.cols = append(sh.cols, newColumn(m, int(p.tape[m].width)))
+			sh.addCol(m, int(p.tape[m].width))
 			m++
 		} else {
-			sh.cols = append(sh.cols, newColumn(-1, 0))
+			sh.addCol(-1, 0)
+		}
+		if sh.minW > avail {
+			return false
 		}
 	}
+	return true
 }
 
 // mapRow records the members of row j in their columns, adding columns for
 // unseen keys, and measures the values. It reports false when the row's
-// keys are not in column order.
-func (p *printer) mapRow(sh *rowShape, j int, k kind) bool {
+// keys are not in column order or when the minimum row width exceeds avail.
+func (p *printer) mapRow(sh *rowShape, j int, k kind, avail int) bool {
 	sh.starts = append(sh.starts, uint32(len(sh.slots)))
 	r := &p.tape[j]
 	last := -1
@@ -285,14 +346,21 @@ func (p *printer) mapRow(sh *rowShape, j int, k kind) bool {
 			c = p.findColumn(sh, m, c)
 			m++
 		} else if c == len(sh.cols) {
-			sh.cols = append(sh.cols, newColumn(-1, 0))
+			sh.addCol(-1, 0)
 		}
 		if c <= last {
 			return false
 		}
 		col := &sh.cols[c]
+		prevMin := max(col.valW, 1)
 		sh.slots = append(sh.slots, slot{at: uint32(m), col: uint32(c), nth: uint32(col.n)})
 		col.add(&p.tape[m], p.src)
+		if col.valW > prevMin {
+			sh.minW += col.valW - prevMin
+		}
+		if sh.minW > avail {
+			return false
+		}
 		last = c
 	}
 	return true
@@ -305,13 +373,41 @@ func (p *printer) findColumn(sh *rowShape, k, guess int) int {
 	if guess < len(sh.cols) && bytes.Equal(p.tape[sh.cols[guess].key].text(p.src), name) {
 		return guess
 	}
+	if len(sh.cols) > colIndexThreshold {
+		return p.findColumnIndexed(sh, k, name)
+	}
 	for c := range sh.cols {
 		if bytes.Equal(p.tape[sh.cols[c].key].text(p.src), name) {
 			return c
 		}
 	}
-	sh.cols = append(sh.cols, newColumn(k, int(p.tape[k].width)))
-	return len(sh.cols) - 1
+	return sh.addCol(k, int(p.tape[k].width))
+}
+
+// findColumnIndexed looks up or adds key k via sh.colIdx, keeping wide
+// tables O(N). Keys view p.src directly; releaseShapes clears the map so
+// no reference outlives Append.
+func (p *printer) findColumnIndexed(sh *rowShape, k int, name []byte) int {
+	if len(sh.colIdx) == 0 {
+		if sh.colIdx == nil {
+			sh.colIdx = make(map[string]int, len(sh.cols)*2)
+		}
+		for c := range sh.cols {
+			b := p.tape[sh.cols[c].key].text(p.src)
+			s := unsafe.String(unsafe.SliceData(b), len(b))
+			if _, ok := sh.colIdx[s]; !ok {
+				sh.colIdx[s] = c
+			}
+		}
+		sh.colIdxCap = max(sh.colIdxCap, len(sh.colIdx))
+	}
+	if c, ok := sh.colIdx[string(name)]; ok {
+		return c
+	}
+	c := sh.addCol(k, int(p.tape[k].width))
+	sh.colIdx[unsafe.String(unsafe.SliceData(name), len(name))] = c
+	sh.colIdxCap = max(sh.colIdxCap, len(sh.colIdx))
+	return c
 }
 
 // nestColumns gives each column whose values are all containers a shape of
@@ -319,22 +415,30 @@ func (p *printer) findColumn(sh *rowShape, k, guess int) int {
 // FracturedJson's recursive table templates. A column whose values do not
 // share a shape keeps writing them inline, padded to the widest.
 func (p *printer) nestColumns(sh *rowShape, limit, avail, depth int) {
+	hasNest := false
 	for c := range sh.cols {
-		if !sh.cols[c].nest {
+		if sh.cols[c].nest {
+			sh.cols[c].sub = p.newShape()
+			hasNest = true
+		}
+	}
+	if !hasNest {
+		return
+	}
+	for _, s := range sh.slots {
+		if sub := sh.cols[s.col].sub; sub != nil {
+			sub.rows = append(sub.rows, s.at)
+		}
+	}
+	for c := range sh.cols {
+		sub := sh.cols[c].sub
+		if sub == nil {
 			continue
 		}
-		mark := p.nshapes
-		sub := p.newShape()
-		for _, s := range sh.slots {
-			if int(s.col) == c {
-				sub.rows = append(sub.rows, s.at)
-			}
-		}
 		if p.measure(sub, limit, avail, depth) {
-			sh.cols[c].sub = sub
 			sh.depth = max(sh.depth, sub.depth+1)
 		} else {
-			p.nshapes = mark // return sub and anything it nested to the pool
+			sh.cols[c].sub = nil
 		}
 	}
 }

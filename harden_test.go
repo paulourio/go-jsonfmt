@@ -343,8 +343,9 @@ func TestAppendKeepsFittingBuffer(t *testing.T) {
 }
 
 // TestKeptBuffers crosses the bound on buffers kept between documents: a
-// tape (16 bytes a value) and a table's slots (12 bytes a cell) just under
-// the bound are kept for the next document, and ones over it are dropped.
+// tape (16 bytes a value) and a table's shapes (rows, cols, slots, starts,
+// and the pool itself) just under the bound are kept for the next document,
+// and ones over it are dropped.
 func TestKeptBuffers(t *testing.T) {
 	table := []byte(`[{"a":1,"b":2},{"a":3,"b":4},{"a":5,"b":6},{"a":7,"b":8}]`) // 13 values, 8 cells
 	for _, tc := range []struct {
@@ -361,23 +362,156 @@ func TestKeptBuffers(t *testing.T) {
 		if _, err = f.Append(nil, table); err != nil {
 			t.Fatal(err)
 		}
-		tapeKept, slotsKept := cap(f.b.tape) > 0, cap(f.p.shapes[0].slots) > 0
-		if tapeKept != tc.kept || slotsKept != tc.kept {
-			t.Errorf("keep %d: tape kept %v, slots kept %v; want %v", tc.keep, tapeKept, slotsKept, tc.kept)
+		tapeKept := cap(f.b.tape) > 0
+		shapesKept := len(f.p.shapes) > 0 && cap(f.p.shapes[0].slots) > 0
+		if tapeKept != tc.kept || shapesKept != tc.kept {
+			t.Errorf("keep %d: tape kept %v, shapes kept %v; want %v", tc.keep, tapeKept, shapesKept, tc.kept)
 		}
+	}
+
+	// Many nested columns grow p.shapes and sh.cols even when each nested
+	// shape holds only one slot; releaseShapes must drop the pool past keep.
+	var b strings.Builder
+	b.WriteByte('[')
+	for r := range 2 {
+		if r > 0 {
+			b.WriteByte(',')
+		}
+		b.WriteByte('{')
+		for c := range 40 {
+			if c > 0 {
+				b.WriteByte(',')
+			}
+			fmt.Fprintf(&b, `"c%d":[%d]`, c, r)
+		}
+		b.WriteByte('}')
+	}
+	b.WriteByte(']')
+	wide := DefaultOptions()
+	wide.Width = 4096
+	f, err := NewFormatter(wide)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.keep = 4096
+	if _, err = f.Append(nil, []byte(b.String())); err != nil {
+		t.Fatal(err)
+	}
+	if len(f.p.shapes) != 0 {
+		t.Errorf("wide nested table retained %d shapes past keep=%d", len(f.p.shapes), f.keep)
 	}
 }
 
 func TestFormatterReleasesInput(t *testing.T) {
-	f, err := NewFormatter(DefaultOptions())
+	opt := DefaultOptions()
+	opt.Width = 4096
+	f, err := NewFormatter(opt)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err = f.Append(nil, []byte(`[1,2]`)); err != nil {
+	// Trigger sh.colIdx (> colIndexThreshold columns) so release must clear it.
+	var b strings.Builder
+	b.WriteString("[{")
+	for i := range 40 {
+		if i > 0 {
+			b.WriteByte(',')
+		}
+		fmt.Fprintf(&b, `"k%d":1`, i)
+	}
+	b.WriteString("},{")
+	for i := range 40 {
+		if i > 0 {
+			b.WriteByte(',')
+		}
+		fmt.Fprintf(&b, `"k%d":2`, i)
+	}
+	b.WriteString("}]")
+	if _, err = f.Append(nil, []byte(b.String())); err != nil {
 		t.Fatal(err)
 	}
 	if f.b.src != nil || f.p.src != nil || f.p.tape != nil || f.p.out != nil {
 		t.Fatal("Formatter still references the last document")
+	}
+	for i, sh := range f.p.shapes {
+		if len(sh.colIdx) != 0 {
+			t.Fatalf("shape %d still retains %d colIdx entries referencing src", i, len(sh.colIdx))
+		}
+	}
+}
+
+// TestTableDistinctKeysLinear is the regression test for O(N^2) column
+// accumulation in findColumn and nestColumns when rows carry distinct keys
+// (both at default Width where minW aborts early, and at huge Width where
+// findColumnIndexed keeps lookups O(1)).
+func TestTableDistinctKeysLinear(t *testing.T) {
+	build := func(n int, val string) []byte {
+		var b strings.Builder
+		b.WriteByte('[')
+		for i := range n {
+			if i > 0 {
+				b.WriteByte(',')
+			}
+			fmt.Fprintf(&b, `{"k%d":%s}`, i, val)
+		}
+		b.WriteByte(']')
+		return []byte(b.String())
+	}
+	checkFormatted(t, build(16000, "1"), DefaultOptions())
+	checkFormatted(t, build(8000, "[1]"), DefaultOptions())
+
+	// Huge Width keeps minW <= avail across thousands of distinct columns,
+	// exercising findColumnIndexed and duplicate-key rejection.
+	wide := DefaultOptions()
+	wide.Width = widthLimit
+	wide.MaxOutputRatio = -1
+	if _, err := Format(build(2000, "1"), wide); err != nil {
+		t.Fatalf("wide distinct keys: %v", err)
+	}
+
+	// Duplicate keys past colIndexThreshold must preserve member order and
+	// reject out-of-order duplicates identically to the linear scan.
+	var dup strings.Builder
+	dup.WriteString("[{")
+	for i := range 40 {
+		if i > 0 {
+			dup.WriteByte(',')
+		}
+		fmt.Fprintf(&dup, `"k%d":%d`, i, i)
+	}
+	dup.WriteString(`,"k0":99},{`)
+	for i := range 40 {
+		if i > 0 {
+			dup.WriteByte(',')
+		}
+		fmt.Fprintf(&dup, `"k%d":%d`, i, i)
+	}
+	dup.WriteString(`,"k0":88}]`)
+	checkFormatted(t, []byte(dup.String()), wide)
+}
+
+// TestCompactMixedAverageWidth checks that unaligned compact arrays do not
+// double-count separators when testing whether MinCompactArrayRowItems fit.
+func TestCompactMixedAverageWidth(t *testing.T) {
+	opt := DefaultOptions()
+	opt.Width = 17 // indent=4 -> avail=13; 2 items of width 4 fit: "    1000, \"ab\"," = 15 <= 17
+	opt.MinCompactArrayRowItems = 2
+	got := checkFormatted(t, []byte(`[1000,"ab",2000,"cd",3000,"ef"]`), opt)
+	want := "[\n    1000, \"ab\",\n    2000, \"cd\",\n    3000, \"ef\"\n]\n"
+	if string(got) != want {
+		t.Fatalf("got:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+// TestTableRespectsMaxKeyPadding checks that object-valued tables obey
+// MaxKeyPadding instead of padding short keys arbitrarily.
+func TestTableRespectsMaxKeyPadding(t *testing.T) {
+	opt := DefaultOptions()
+	opt.MaxKeyPadding = 0
+	opt.Width = 65
+	got := checkFormatted(t, []byte(`{"a":{"x":1},"very_long_key_name_exceeding_zero_padding":{"x":2}}`), opt)
+	want := "{\n    \"a\": {\"x\": 1},\n    \"very_long_key_name_exceeding_zero_padding\": {\"x\": 2}\n}\n"
+	if string(got) != want {
+		t.Fatalf("got:\n%s\nwant:\n%s", got, want)
 	}
 }
 
