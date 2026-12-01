@@ -175,6 +175,11 @@ func (r *runner) visit(path string) {
 				return filepath.SkipDir
 			}
 		case !d.IsDir() && strings.HasSuffix(d.Name(), ".json"):
+			if d.Type()&fs.ModeSymlink != 0 {
+				if st, serr := os.Stat(p); serr == nil && st.IsDir() {
+					return nil
+				}
+			}
 			r.report(r.file(p))
 		}
 		return nil
@@ -193,8 +198,12 @@ func (r *runner) file(path string) error {
 	case errors.As(err, &se):
 		return fmt.Errorf("%s:%w", name, err) // name:line:col: message
 	case errors.Is(err, jsonfmt.ErrOutputTooLarge):
+		ratio := r.opt.MaxOutputRatio
+		if ratio == 0 {
+			ratio = jsonfmt.DefaultOptions().MaxOutputRatio
+		}
 		return fmt.Errorf("%s: %w; raise -max-output-ratio (now %d) to allow it, or -1 for no limit",
-			name, err, r.opt.MaxOutputRatio)
+			name, err, ratio)
 	case err != nil:
 		return fmt.Errorf("%s: %w", name, err)
 	}
@@ -207,7 +216,9 @@ func (r *runner) file(path string) error {
 	}
 	r.differs = true
 	if r.list {
-		fmt.Fprintln(r.stdout, name)
+		if _, err := fmt.Fprintln(r.stdout, name); err != nil {
+			return err
+		}
 	}
 	if r.diff {
 		if _, err := io.WriteString(r.stdout, unifiedDiff(name, string(src), string(r.out))); err != nil {

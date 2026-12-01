@@ -330,10 +330,76 @@ func TestReplaceRefusesSaveDuringWrite(t *testing.T) {
 	if err = os.Rename(path+".new", path); err != nil { // as editors save
 		t.Fatal(err)
 	}
-	if err = replace(tmp, path, read); !errors.Is(err, errChanged) {
+	if _, err = replace(tmp, path, read); !errors.Is(err, errChanged) {
 		t.Fatalf("replace over a file saved meanwhile: err = %v", err)
 	}
 	if got, _ := os.ReadFile(path); !bytes.Equal(got, edited) {
 		t.Fatalf("the editor's save was lost: %q", got)
+	}
+}
+
+func TestUnifiedDiffTrailingNewline(t *testing.T) {
+	// Only the trailing newline differs.
+	want := "--- f.orig\n+++ f\n@@ -1 +1 @@\n-[1, 2]\n\\ No newline at end of file\n+[1, 2]\n"
+	if got := unifiedDiff("f", "[1, 2]", "[1, 2]\n"); got != want {
+		t.Fatalf("missing newline only:\n%s\nwant:\n%s", got, want)
+	}
+	// Earlier edit plus missing trailing newline within context.
+	want = "--- f.orig\n+++ f\n@@ -1,4 +1,4 @@\n [\n-  1,\n+    1,\n     2\n-]\n\\ No newline at end of file\n+]\n"
+	if got := unifiedDiff("f", "[\n  1,\n    2\n]", "[\n    1,\n    2\n]\n"); got != want {
+		t.Fatalf("edit plus missing newline:\n%s\nwant:\n%s", got, want)
+	}
+	// Inserting a duplicate of the last line when the old file lacks a newline.
+	want = "--- f.orig\n+++ f\n@@ -1,2 +1,3 @@\n a\n-b\n\\ No newline at end of file\n+b\n+b\n"
+	if got := unifiedDiff("f", "a\nb", "a\nb\nb\n"); got != want {
+		t.Fatalf("duplicate last line without newline:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+type errWriter struct{}
+
+func (errWriter) Write([]byte) (int, error) { return 0, errors.New("write failed") }
+
+func TestCLIEdgeCases(t *testing.T) {
+	// -max-output-ratio 0 uses the default (16) and must report 16, not 0.
+	deep := strings.Repeat("[", 9000) + strings.Repeat("]", 9000)
+	code, _, errs := runCLI(t, deep, "-indent", "64", "-width", "2048", "-inline", "0", "-max-output-ratio", "0")
+	if code != exitError || !strings.Contains(errs, "now 16") {
+		t.Fatalf("-max-output-ratio 0: code %d, stderr %q; want 'now 16'", code, errs)
+	}
+
+	// -w on a long filename near NAME_MAX must not fail with ENAMETOOLONG.
+	dir := t.TempDir()
+	longPath := filepath.Join(dir, strings.Repeat("a", 240)+".json")
+	if err := os.WriteFile(longPath, []byte("[ 1 ,2 ]"), 0o644); err == nil {
+		if code, _, errs = runCLI(t, "", "-w", longPath); code != exitOK {
+			t.Fatalf("-w long filename: code %d, stderr %q", code, errs)
+		}
+		if got, _ := os.ReadFile(longPath); string(got) != "[1, 2]\n" {
+			t.Fatalf("long filename content = %q", got)
+		}
+	}
+
+	// Directory walk skips symlinks to directories named *.json.
+	walkDir := t.TempDir()
+	sub := filepath.Join(walkDir, "real")
+	if err := os.Mkdir(sub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(walkDir, "ok.json"), []byte("[ 1 ]"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(sub, filepath.Join(walkDir, "linkdir.json")); err == nil {
+		var out string
+		code, out, errs = runCLI(t, "", "-l", walkDir)
+		if code != exitOK || out != filepath.Join(walkDir, "ok.json")+"\n" || errs != "" {
+			t.Fatalf("walk symlink-to-dir: code %d, out %q, err %q", code, out, errs)
+		}
+	}
+
+	// -l must fail when writing to stdout fails.
+	var errBuf bytes.Buffer
+	if code = run([]string{"-l"}, strings.NewReader("[1,2]"), errWriter{}, &errBuf); code != exitError {
+		t.Fatalf("-l write error: code %d, want %d (stderr %q)", code, exitError, errBuf.String())
 	}
 }

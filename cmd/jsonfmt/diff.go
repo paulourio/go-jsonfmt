@@ -43,52 +43,40 @@ func unifiedDiff(name, oldText, newText string) string {
 	if oldText == newText {
 		return ""
 	}
-	oldLines, oldNoNL := splitLines(oldText)
-	newLines, newNoNL := splitLines(newText)
+	oldLines := splitLines(oldText)
+	newLines := splitLines(newText)
 	edits := lineEdits(oldLines, newLines)
 
 	var b strings.Builder
 	fmt.Fprintf(&b, "--- %s.orig\n+++ %s\n", name, name)
 	for _, h := range hunks(edits, diffContextLines) {
-		writeHunk(&b, h, len(oldLines), oldNoNL, len(newLines), newNoNL)
+		writeHunk(&b, h)
 	}
 	return b.String()
 }
 
-func writeHunk(b *strings.Builder, h diffHunk, oldLen int, oldNoNL bool, newLen int, newNoNL bool) {
+func writeHunk(b *strings.Builder, h diffHunk) {
 	fmt.Fprintf(b, "@@ -%s +%s @@\n", diffRange(h.oldStart, h.oldCount), diffRange(h.newStart, h.newCount))
-	oldIdx, newIdx := h.oldStart-1, h.newStart-1
-	const noNL = "\\ No newline at end of file\n"
 	for _, l := range h.lines {
 		b.WriteByte(byte(l.op))
 		b.WriteString(l.text)
-		b.WriteByte('\n')
-		switch l.op {
-		case diffEqual:
-			oldIdx++
-			newIdx++
-			if oldIdx == oldLen && oldNoNL && newIdx == newLen && newNoNL {
-				b.WriteString(noNL)
-			}
-		case diffDelete:
-			if oldIdx++; oldIdx == oldLen && oldNoNL {
-				b.WriteString(noNL)
-			}
-		case diffInsert:
-			if newIdx++; newIdx == newLen && newNoNL {
-				b.WriteString(noNL)
-			}
+		if !strings.HasSuffix(l.text, "\n") {
+			b.WriteString("\n\\ No newline at end of file\n")
 		}
 	}
 }
 
-// splitLines splits s into lines and reports whether its last line lacks
-// a newline.
-func splitLines(s string) ([]string, bool) {
+// splitLines splits s into lines, keeping each line's trailing newline so
+// that a final line without a newline never compares equal to one with it.
+func splitLines(s string) []string {
 	if s == "" {
-		return nil, false
+		return nil
 	}
-	return strings.Split(strings.TrimSuffix(s, "\n"), "\n"), !strings.HasSuffix(s, "\n")
+	lines := strings.SplitAfter(s, "\n")
+	if lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+	return lines
 }
 
 // lineEdits returns the edit script from a to b: their common prefix and

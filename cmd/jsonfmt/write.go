@@ -31,18 +31,27 @@ func writeFile(path string, data []byte, read os.FileInfo) error {
 	if err = checkReplaceable(path, info, read); err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".jsonfmt-*")
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".jsonfmt-*")
 	if err != nil {
 		return err
 	}
-	defer os.Remove(tmp.Name()) // after a successful replace, the original's old inode
+	removeTmp := true
+	defer func() {
+		if removeTmp {
+			_ = os.Remove(tmp.Name()) // after a successful replace, the original's old inode
+		}
+	}()
 	if err = fill(tmp, data, path, info); err != nil {
 		return errors.Join(err, tmp.Close())
 	}
 	if err = tmp.Close(); err != nil {
 		return err
 	}
-	if err = replace(tmp.Name(), path, read); err != nil {
+	keepTmp, err := replace(tmp.Name(), path, read)
+	if keepTmp {
+		removeTmp = false
+	}
+	if err != nil {
 		return err
 	}
 	return syncDir(filepath.Dir(path))

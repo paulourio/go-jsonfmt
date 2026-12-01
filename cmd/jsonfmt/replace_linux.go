@@ -4,6 +4,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"runtime"
 	"syscall"
@@ -13,21 +14,29 @@ import (
 // replace swaps tmp and path atomically (renameat2 with RENAME_EXCHANGE),
 // then checks that the file it swapped out is still the one read described.
 // If someone saved path since it was read, it swaps the two back and
-// refuses, so a save during formatting or fsync is never lost. Filesystems
-// without the exchange fall back to renameChecked.
-func replace(tmp, path string, read os.FileInfo) error {
-	err := exchange(tmp, path)
-	if errors.Is(err, syscall.ENOSYS) || errors.Is(err, syscall.EINVAL) {
-		return renameChecked(tmp, path, read)
+// refuses, so a save during formatting or fsync is never lost. If that
+// rollback fails, keepTmp is true so writeFile leaves the user's file at
+// tmp intact. Filesystems without the exchange fall back to renameChecked.
+func replace(tmp, path string, read os.FileInfo) (keepTmp bool, err error) {
+	return replaceExchange(tmp, path, read, exchange)
+}
+
+func replaceExchange(tmp, path string, read os.FileInfo, swap func(a, b string) error) (keepTmp bool, err error) {
+	err = swap(tmp, path)
+	if errors.Is(err, syscall.ENOSYS) || errors.Is(err, syscall.EINVAL) || errors.Is(err, syscall.EOPNOTSUPP) {
+		return false, renameChecked(tmp, path, read)
 	}
 	if err != nil {
-		return err
+		return false, err
 	}
 	// tmp now names the file that was at path.
 	if old, serr := os.Lstat(tmp); serr != nil || !unchanged(old, read) {
-		return errors.Join(errChanged, exchange(tmp, path))
+		if rerr := swap(tmp, path); rerr != nil {
+			return true, fmt.Errorf("%w (rollback failed: %w; original file preserved at %s)", errChanged, rerr, tmp)
+		}
+		return false, errChanged
 	}
-	return nil
+	return false, nil
 }
 
 const renameExchange = 1 << 1 // RENAME_EXCHANGE, linux/fs.h
