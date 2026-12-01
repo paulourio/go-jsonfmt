@@ -2,89 +2,89 @@ goos: linux
 goarch: amd64
 pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-BenchmarkStdlibIndent/file/citm_catalog         	     387	   1530831 ns/op	1128.28 MB/s
-BenchmarkStdlibIndent/file/twitter              	     924	    640691 ns/op	 985.68 MB/s
-BenchmarkStdlibIndent/nested/indented           	      31	  16817244 ns/op	 646.73 MB/s
-BenchmarkStdlibIndent/nested/min                	      43	  13599143 ns/op	 308.76 MB/s
-BenchmarkStdlibIndent/numbers/indented          	      37	  14177255 ns/op	 474.89 MB/s
-BenchmarkStdlibIndent/numbers/min               	      39	  13141778 ns/op	 319.17 MB/s
-BenchmarkStdlibIndent/records/indented          	      49	  11545382 ns/op	 619.10 MB/s
-BenchmarkStdlibIndent/records/min               	      58	  10129273 ns/op	 414.09 MB/s
-BenchmarkStdlibIndent/text/indented             	      69	   8056603 ns/op	 558.65 MB/s
-BenchmarkStdlibIndent/text/min                  	      75	   7873987 ns/op	 532.69 MB/s
+BenchmarkStdlibIndent/file/citm_catalog         	     385	   1551369 ns/op	1113.34 MB/s	   14426 B/op	       0 allocs/op
+BenchmarkStdlibIndent/file/twitter              	     907	    649110 ns/op	 972.89 MB/s	    1400 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/indented           	      32	  16634881 ns/op	 653.82 MB/s	 3425800 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/min                	      45	  12931877 ns/op	 324.69 MB/s	 1016539 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/indented          	      44	  13372437 ns/op	 503.48 MB/s	  306086 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/min               	      49	  12226998 ns/op	 343.05 MB/s	  728422 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/indented          	      44	  11392967 ns/op	 627.38 MB/s	  325076 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/min               	      61	   9780847 ns/op	 428.84 MB/s	  585125 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/indented             	      68	   7961131 ns/op	 565.35 MB/s	  255761 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/min                  	      73	   7775431 ns/op	 539.45 MB/s	  115026 B/op	       0 allocs/op
 PASS
 goos: linux
 goarch: amd64
 pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-BenchmarkStdlibIndent/file/citm_catalog         	     398	   1498453 ns/op	1152.66 MB/s
-BenchmarkStdlibIndent/file/twitter              	     933	    634407 ns/op	 995.44 MB/s
-BenchmarkStdlibIndent/nested/indented           	      31	  17020444 ns/op	 639.01 MB/s
-BenchmarkStdlibIndent/nested/min                	      43	  13490928 ns/op	 311.24 MB/s
-BenchmarkStdlibIndent/numbers/indented          	      38	  14145460 ns/op	 475.96 MB/s
-BenchmarkStdlibIndent/numbers/min               	      45	  13010128 ns/op	 322.40 MB/s
-BenchmarkStdlibIndent/records/indented          	      48	  11300674 ns/op	 632.50 MB/s
-BenchmarkStdlibIndent/records/min               	      60	   9987716 ns/op	 419.95 MB/s
-BenchmarkStdlibIndent/text/indented             	      68	   8024479 ns/op	 560.88 MB/s
-BenchmarkStdlibIndent/text/min                  	      72	   7870396 ns/op	 532.94 MB/s
+BenchmarkStdlibIndent/file/citm_catalog         	     384	   1551047 ns/op	1113.57 MB/s	   14464 B/op	       0 allocs/op
+BenchmarkStdlibIndent/file/twitter              	     914	    647893 ns/op	 974.72 MB/s	    1389 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/indented           	      33	  16512958 ns/op	 658.65 MB/s	 3321988 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/min                	      45	  12998090 ns/op	 323.04 MB/s	 1016539 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/indented          	      40	  13196281 ns/op	 510.20 MB/s	  336694 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/min               	      42	  12137939 ns/op	 345.57 MB/s	  849825 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/indented          	      49	  11405912 ns/op	 626.67 MB/s	  291905 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/min               	      60	   9918864 ns/op	 422.87 MB/s	  594878 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/indented             	      68	   7930931 ns/op	 567.50 MB/s	  255761 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/min                  	      74	   7714829 ns/op	 543.68 MB/s	  113472 B/op	       0 allocs/op
 PASS
 goos: linux
 goarch: amd64
 pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-BenchmarkStdlibIndent/file/citm_catalog         	     400	   1497107 ns/op	1153.69 MB/s
-BenchmarkStdlibIndent/file/twitter              	     936	    628383 ns/op	1004.98 MB/s
-BenchmarkStdlibIndent/nested/indented           	      32	  16498329 ns/op	 659.23 MB/s
-BenchmarkStdlibIndent/nested/min                	      44	  13274964 ns/op	 316.30 MB/s
-BenchmarkStdlibIndent/numbers/indented          	      39	  14081606 ns/op	 478.12 MB/s
-BenchmarkStdlibIndent/numbers/min               	      45	  12869834 ns/op	 325.91 MB/s
-BenchmarkStdlibIndent/records/indented          	      49	  11384582 ns/op	 627.84 MB/s
-BenchmarkStdlibIndent/records/min               	      60	   9834744 ns/op	 426.49 MB/s
-BenchmarkStdlibIndent/text/indented             	      68	   7926783 ns/op	 567.80 MB/s
-BenchmarkStdlibIndent/text/min                  	      73	   7834248 ns/op	 535.40 MB/s
+BenchmarkStdlibIndent/file/citm_catalog         	     387	   1550685 ns/op	1113.83 MB/s	   14352 B/op	       0 allocs/op
+BenchmarkStdlibIndent/file/twitter              	     910	    647009 ns/op	 976.05 MB/s	    1395 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/indented           	      32	  16645878 ns/op	 653.39 MB/s	 3425800 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/min                	      45	  13035919 ns/op	 322.10 MB/s	 1016539 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/indented          	      42	  13235254 ns/op	 508.69 MB/s	  320661 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/min               	      49	  12148510 ns/op	 345.26 MB/s	  728422 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/indented          	      48	  11490056 ns/op	 622.08 MB/s	  297986 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/min               	      60	   9887952 ns/op	 424.19 MB/s	  594878 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/indented             	      68	   7894905 ns/op	 570.09 MB/s	  255761 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/min                  	      74	   7729860 ns/op	 542.63 MB/s	  113472 B/op	       0 allocs/op
 PASS
 goos: linux
 goarch: amd64
 pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-BenchmarkStdlibIndent/file/citm_catalog         	     399	   1495822 ns/op	1154.69 MB/s
-BenchmarkStdlibIndent/file/twitter              	     931	    628150 ns/op	1005.36 MB/s
-BenchmarkStdlibIndent/nested/indented           	      32	  16626973 ns/op	 654.13 MB/s
-BenchmarkStdlibIndent/nested/min                	      44	  13400867 ns/op	 313.33 MB/s
-BenchmarkStdlibIndent/numbers/indented          	      40	  14000727 ns/op	 480.88 MB/s
-BenchmarkStdlibIndent/numbers/min               	      45	  12988330 ns/op	 322.94 MB/s
-BenchmarkStdlibIndent/records/indented          	      50	  11260411 ns/op	 634.76 MB/s
-BenchmarkStdlibIndent/records/min               	      60	   9882406 ns/op	 424.43 MB/s
-BenchmarkStdlibIndent/text/indented             	      69	   7947639 ns/op	 566.31 MB/s
-BenchmarkStdlibIndent/text/min                  	      72	   7795757 ns/op	 538.04 MB/s
+BenchmarkStdlibIndent/file/citm_catalog         	     380	   1567132 ns/op	1102.14 MB/s	   14616 B/op	       0 allocs/op
+BenchmarkStdlibIndent/file/twitter              	     909	    648474 ns/op	 973.85 MB/s	    1397 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/indented           	      32	  16607847 ns/op	 654.88 MB/s	 3425800 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/min                	      45	  12950589 ns/op	 324.22 MB/s	 1016539 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/indented          	      42	  13113839 ns/op	 513.40 MB/s	  320661 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/min               	      48	  12259441 ns/op	 342.14 MB/s	  743597 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/indented          	      48	  11327699 ns/op	 630.99 MB/s	  297986 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/min               	      60	   9870678 ns/op	 424.93 MB/s	  594878 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/indented             	      69	   7949115 ns/op	 566.20 MB/s	  252054 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/min                  	      72	   7729681 ns/op	 542.64 MB/s	  116624 B/op	       0 allocs/op
 PASS
 goos: linux
 goarch: amd64
 pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-BenchmarkStdlibIndent/file/citm_catalog         	     398	   1506834 ns/op	1146.25 MB/s
-BenchmarkStdlibIndent/file/twitter              	     939	    626715 ns/op	1007.66 MB/s
-BenchmarkStdlibIndent/nested/indented           	      33	  16372336 ns/op	 664.30 MB/s
-BenchmarkStdlibIndent/nested/min                	      44	  13301812 ns/op	 315.66 MB/s
-BenchmarkStdlibIndent/numbers/indented          	      39	  14055556 ns/op	 479.01 MB/s
-BenchmarkStdlibIndent/numbers/min               	      45	  12971466 ns/op	 323.36 MB/s
-BenchmarkStdlibIndent/records/indented          	      49	  11313976 ns/op	 631.76 MB/s
-BenchmarkStdlibIndent/records/min               	      60	   9823869 ns/op	 426.96 MB/s
-BenchmarkStdlibIndent/text/indented             	      66	   7926013 ns/op	 567.85 MB/s
-BenchmarkStdlibIndent/text/min                  	      74	   7932744 ns/op	 528.75 MB/s
+BenchmarkStdlibIndent/file/citm_catalog         	     382	   1566189 ns/op	1102.81 MB/s	   14540 B/op	       0 allocs/op
+BenchmarkStdlibIndent/file/twitter              	     910	    650329 ns/op	 971.07 MB/s	    1395 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/indented           	      33	  16462265 ns/op	 660.67 MB/s	 3321988 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/min                	      45	  12846731 ns/op	 326.84 MB/s	 1016539 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/indented          	      42	  13282467 ns/op	 506.89 MB/s	  320661 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/min               	      42	  12128829 ns/op	 345.83 MB/s	  849825 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/indented          	      49	  11565952 ns/op	 617.99 MB/s	  291905 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/min               	      60	   9871991 ns/op	 424.88 MB/s	  594878 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/indented             	      67	   8053304 ns/op	 558.88 MB/s	  259578 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/min                  	      73	   7772918 ns/op	 539.62 MB/s	  115026 B/op	       0 allocs/op
 PASS
 goos: linux
 goarch: amd64
 pkg: github.com/paulourio/go-jsonfmt
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-BenchmarkStdlibIndent/file/citm_catalog         	     397	   1489841 ns/op	1159.32 MB/s
-BenchmarkStdlibIndent/file/twitter              	     951	    624130 ns/op	1011.83 MB/s
-BenchmarkStdlibIndent/nested/indented           	      33	  16389589 ns/op	 663.60 MB/s
-BenchmarkStdlibIndent/nested/min                	      44	  13284106 ns/op	 316.08 MB/s
-BenchmarkStdlibIndent/numbers/indented          	      39	  13928880 ns/op	 483.36 MB/s
-BenchmarkStdlibIndent/numbers/min               	      45	  13022229 ns/op	 322.10 MB/s
-BenchmarkStdlibIndent/records/indented          	      50	  11354717 ns/op	 629.49 MB/s
-BenchmarkStdlibIndent/records/min               	      60	  10018111 ns/op	 418.68 MB/s
-BenchmarkStdlibIndent/text/indented             	      64	   7987484 ns/op	 563.48 MB/s
-BenchmarkStdlibIndent/text/min                  	      73	   7851766 ns/op	 534.20 MB/s
+BenchmarkStdlibIndent/file/citm_catalog         	     381	   1557462 ns/op	1108.99 MB/s	   14578 B/op	       0 allocs/op
+BenchmarkStdlibIndent/file/twitter              	     910	    650474 ns/op	 970.85 MB/s	    1395 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/indented           	      31	  16991332 ns/op	 640.10 MB/s	 3536310 B/op	       0 allocs/op
+BenchmarkStdlibIndent/nested/min                	      43	  13697941 ns/op	 306.53 MB/s	 1063820 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/indented          	      44	  13194917 ns/op	 510.25 MB/s	  306086 B/op	       0 allocs/op
+BenchmarkStdlibIndent/numbers/min               	      49	  12024158 ns/op	 348.84 MB/s	  728422 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/indented          	      45	  11261503 ns/op	 634.70 MB/s	  317852 B/op	       0 allocs/op
+BenchmarkStdlibIndent/records/min               	      61	   9786009 ns/op	 428.61 MB/s	  585125 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/indented             	      69	   7931393 ns/op	 567.47 MB/s	  252054 B/op	       0 allocs/op
+BenchmarkStdlibIndent/text/min                  	      72	   7746994 ns/op	 541.43 MB/s	  116624 B/op	       0 allocs/op
 PASS

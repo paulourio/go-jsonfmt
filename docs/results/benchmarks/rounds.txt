@@ -1,6 +1,6 @@
-round 1: some avg10=0.16 avg60=0.29 avg300=2.38 total=23268556035 | cpu8=0.5% 
-round 2: some avg10=0.02 avg60=0.21 avg300=2.22 total=23268659339 | cpu8=15.5% 
-round 3: some avg10=0.45 avg60=0.38 avg300=2.13 total=23268918412 | cpu8=0.0% 
-round 4: some avg10=0.07 avg60=0.28 avg300=2.00 total=23269006810 | cpu8=0.0% 
-round 5: some avg10=0.00 avg60=0.20 avg300=1.86 total=23269092159 | cpu8=0.0% 
-round 6: some avg10=0.05 avg60=0.16 avg300=1.74 total=23269203062 | cpu8=0.0% 
+round 1: some avg10=0.00 avg60=0.02 avg300=0.00 total=38150791034 | cpu8=3.0% 
+round 2: some avg10=0.00 avg60=0.01 avg300=0.00 total=38150838425 | cpu8=0.5% 
+round 3: some avg10=0.00 avg60=0.00 avg300=0.00 total=38150887946 | cpu8=2.0% 
+round 4: some avg10=0.00 avg60=0.00 avg300=0.00 total=38150937030 | cpu8=0.5% 
+round 5: some avg10=0.00 avg60=0.00 avg300=0.00 total=38150991562 | cpu8=0.5% 
+round 6: some avg10=0.12 avg60=0.02 avg300=0.00 total=38151069559 | cpu8=2.0% 

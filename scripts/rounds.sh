@@ -13,8 +13,10 @@ done
 ROUNDS=6
 BENCHTIME=0.5s
 
-# Benchmarks build at GOAMD64=v3, like release builds, unless overridden.
-export GOAMD64="${GOAMD64:-v3}"
+# Benchmarks build at GOAMD64=v3 on amd64, like release builds, unless overridden.
+if [ "$(go env GOARCH)" = amd64 ]; then
+	export GOAMD64="${GOAMD64:-v3}"
+fi
 
 # run_rounds OUT CPU CMD... runs CMD ROUNDS times and appends one load sample
 # per round to OUT/rounds.txt (PSI and the busy share of every CPU of the
@@ -37,7 +39,11 @@ run_rounds() {
 # record_env OUT CPU writes the toolchain and CPU facts the reports print.
 record_env() {
 	go version > "$1/go-version.txt"
-	echo "GOAMD64=$GOAMD64" > "$1/build-env.txt"
+	if [ "$(go env GOARCH)" = amd64 ]; then
+		echo "GOAMD64=$GOAMD64" > "$1/build-env.txt"
+	else
+		echo "GOARCH=$(go env GOARCH)" > "$1/build-env.txt"
+	fi
 	echo "$2" > "$1/cpu.txt"
 	echo "$ROUNDS" > "$1/rounds-count.txt"
 	lscpu | grep -m1 'Model name' | sed 's/.*: *//' > "$1/cpu-model.txt"

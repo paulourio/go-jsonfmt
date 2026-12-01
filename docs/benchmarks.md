@@ -9,28 +9,28 @@ The corpus is `bench_test.go`'s synthetic documents (about 4 MiB each, minified 
 - CPU: 13th Gen Intel(R) Core(TM) i9-13900K
 - Pinned logical CPU: 8
 - Go: go1.27.3-X:nodwarf5 linux/amd64, GOAMD64=v3
-- CPU pressure before and after: `some avg10=0.50 avg60=0.34 avg300=2.54 total=23268387357`, `some avg10=3.97 avg60=7.15 avg300=4.02 total=23279778471`
+- CPU pressure before and after: `some avg10=0.00 avg60=0.03 avg300=0.00 total=38150730159`, `some avg10=0.00 avg60=0.00 avg300=0.00 total=38151292680`
 - Rounds: 6
 
 Per-CPU busy share over 2 s before the run:
 
 ```
-cpu0   3.5%	cpu1   0.0%	cpu2   1.5%	cpu3   0.0%	cpu4   1.5%	cpu5   0.0%	cpu6   2.0%	cpu7   2.5%
-cpu8   1.0%	cpu10   0.5%	cpu12   2.5%	cpu13   0.0%	cpu14   1.0%	cpu15   0.5%	cpu16  57.6%	cpu17  20.3%
-cpu18  39.1%	cpu19  54.8%	cpu20  48.8%	cpu21  56.0%	cpu22  14.6%	cpu23  15.3%	cpu24  24.4%	cpu25  43.2%
-cpu26  60.9%	cpu27  33.2%	cpu28  48.0%	cpu29  21.2%	cpu30  31.5%	cpu31  62.5%		
+cpu0   3.5%	cpu1   0.0%	cpu2   0.5%	cpu3   0.5%	cpu4   3.0%	cpu5   0.0%	cpu6   4.5%	cpu7   0.0%
+cpu8   6.0%	cpu10   1.5%	cpu12   1.5%	cpu13   0.5%	cpu14   2.0%	cpu15   0.5%	cpu16  12.6%	cpu17  23.7%
+cpu18  26.9%	cpu19   7.0%	cpu20  11.5%	cpu21  10.0%	cpu22  10.2%	cpu23  12.5%	cpu24   6.5%	cpu25  15.5%
+cpu26  10.0%	cpu27  10.6%	cpu28  10.6%	cpu29  15.4%	cpu30  10.6%	cpu31   8.0%		
 
 ```
 
 Load of the pinned core after every round:
 
 ```
-round 1: some avg10=0.16 avg60=0.29 avg300=2.38 total=23268556035 | cpu8=0.5% 
-round 2: some avg10=0.02 avg60=0.21 avg300=2.22 total=23268659339 | cpu8=15.5% 
-round 3: some avg10=0.45 avg60=0.38 avg300=2.13 total=23268918412 | cpu8=0.0% 
-round 4: some avg10=0.07 avg60=0.28 avg300=2.00 total=23269006810 | cpu8=0.0% 
-round 5: some avg10=0.00 avg60=0.20 avg300=1.86 total=23269092159 | cpu8=0.0% 
-round 6: some avg10=0.05 avg60=0.16 avg300=1.74 total=23269203062 | cpu8=0.0% 
+round 1: some avg10=0.00 avg60=0.02 avg300=0.00 total=38150791034 | cpu8=3.0% 
+round 2: some avg10=0.00 avg60=0.01 avg300=0.00 total=38150838425 | cpu8=0.5% 
+round 3: some avg10=0.00 avg60=0.00 avg300=0.00 total=38150887946 | cpu8=2.0% 
+round 4: some avg10=0.00 avg60=0.00 avg300=0.00 total=38150937030 | cpu8=0.5% 
+round 5: some avg10=0.00 avg60=0.00 avg300=0.00 total=38150991562 | cpu8=0.5% 
+round 6: some avg10=0.12 avg60=0.02 avg300=0.00 total=38151069559 | cpu8=2.0% 
 ```
 
 ## Format: SIMD build versus SWAR build
@@ -39,31 +39,66 @@ round 6: some avg10=0.05 avg60=0.16 avg300=1.74 total=23269203062 | cpu8=0.0%
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
                          │     swar     │                simd                │
                          │    sec/op    │   sec/op     vs base               │
-Format/file/citm_catalog    3.000m ± 2%   1.916m ± 1%  -36.13% (p=0.002 n=6)
-Format/file/twitter        1170.6µ ± 1%   751.7µ ± 2%  -35.78% (p=0.002 n=6)
-Format/nested/indented      28.70m ± 2%   21.73m ± 3%  -24.29% (p=0.002 n=6)
-Format/nested/min           22.29m ± 1%   19.17m ± 1%  -14.01% (p=0.002 n=6)
-Format/numbers/indented     34.42m ± 1%   30.12m ± 1%  -12.49% (p=0.002 n=6)
-Format/numbers/min          32.32m ± 2%   29.39m ± 0%   -9.07% (p=0.002 n=6)
-Format/records/indented     17.27m ± 2%   12.93m ± 1%  -25.12% (p=0.002 n=6)
-Format/records/min          14.97m ± 2%   12.23m ± 2%  -18.31% (p=0.002 n=6)
-Format/text/indented       11.087m ± 2%   8.658m ± 1%  -21.90% (p=0.002 n=6)
-Format/text/min            10.667m ± 2%   8.392m ± 2%  -21.33% (p=0.002 n=6)
-geomean                     12.25m        9.518m       -22.33%
+Format/file/citm_catalog    3.137m ± 1%   2.115m ± 0%  -32.58% (p=0.002 n=6)
+Format/file/twitter        1103.6µ ± 0%   738.5µ ± 0%  -33.09% (p=0.002 n=6)
+Format/nested/indented      29.50m ± 2%   22.80m ± 1%  -22.72% (p=0.002 n=6)
+Format/nested/min           22.69m ± 1%   20.05m ± 2%  -11.64% (p=0.002 n=6)
+Format/numbers/indented     34.63m ± 1%   30.94m ± 1%  -10.67% (p=0.002 n=6)
+Format/numbers/min          32.47m ± 1%   30.24m ± 1%   -6.86% (p=0.002 n=6)
+Format/records/indented     17.72m ± 2%   13.64m ± 2%  -23.04% (p=0.002 n=6)
+Format/records/min          15.40m ± 2%   13.03m ± 1%  -15.36% (p=0.002 n=6)
+Format/text/indented        9.368m ± 1%   6.744m ± 1%  -28.01% (p=0.002 n=6)
+Format/text/min             9.065m ± 1%   6.588m ± 0%  -27.32% (p=0.002 n=6)
+geomean                     11.97m        9.380m       -21.63%
 
                          │     swar     │                simd                 │
                          │     B/s      │     B/s       vs base               │
-Format/file/citm_catalog   549.1Mi ± 2%   859.9Mi ± 1%  +56.58% (p=0.002 n=6)
-Format/file/twitter        514.5Mi ± 1%   801.1Mi ± 2%  +55.72% (p=0.002 n=6)
-Format/nested/indented     361.4Mi ± 2%   477.3Mi ± 3%  +32.09% (p=0.002 n=6)
-Format/nested/min          179.6Mi ± 1%   208.9Mi ± 1%  +16.29% (p=0.002 n=6)
-Format/numbers/indented    186.6Mi ± 1%   213.2Mi ± 1%  +14.27% (p=0.002 n=6)
-Format/numbers/min         123.8Mi ± 2%   136.1Mi ± 0%   +9.97% (p=0.002 n=6)
-Format/records/indented    394.8Mi ± 2%   527.2Mi ± 1%  +33.54% (p=0.002 n=6)
-Format/records/min         267.2Mi ± 2%   327.1Mi ± 2%  +22.41% (p=0.002 n=6)
-Format/text/indented       387.2Mi ± 2%   495.7Mi ± 1%  +28.04% (p=0.002 n=6)
-Format/text/min            375.0Mi ± 2%   476.6Mi ± 2%  +27.10% (p=0.002 n=6)
-geomean                    302.8Mi        389.9Mi       +28.76%
+Format/file/citm_catalog   525.1Mi ± 1%   778.8Mi ± 0%  +48.32% (p=0.002 n=6)
+Format/file/twitter        545.7Mi ± 0%   815.5Mi ± 0%  +49.45% (p=0.002 n=6)
+Format/nested/indented     351.6Mi ± 2%   455.0Mi ± 1%  +29.40% (p=0.002 n=6)
+Format/nested/min          176.5Mi ± 1%   199.7Mi ± 2%  +13.18% (p=0.002 n=6)
+Format/numbers/indented    185.4Mi ± 1%   207.5Mi ± 1%  +11.94% (p=0.002 n=6)
+Format/numbers/min         123.2Mi ± 1%   132.3Mi ± 1%   +7.37% (p=0.002 n=6)
+Format/records/indented    384.6Mi ± 2%   499.7Mi ± 2%  +29.94% (p=0.002 n=6)
+Format/records/min         259.8Mi ± 2%   307.0Mi ± 1%  +18.15% (p=0.002 n=6)
+Format/text/indented       458.2Mi ± 1%   636.5Mi ± 1%  +38.91% (p=0.002 n=6)
+Format/text/min            441.3Mi ± 1%   607.1Mi ± 0%  +37.59% (p=0.002 n=6)
+geomean                    310.0Mi        395.6Mi       +27.61%
+```
+
+Allocations per document, by a Formatter reused across iterations:
+
+```
+cpu: 13th Gen Intel(R) Core(TM) i9-13900K
+                         │      swar      │                simd                 │
+                         │      B/op      │     B/op      vs base               │
+Format/file/citm_catalog    15.90Ki ±  0%   10.69Ki ± 1%  -32.74% (p=0.002 n=6)
+Format/file/twitter         1.579Ki ±  1%   1.062Ki ± 0%  -32.76% (p=0.002 n=6)
+Format/nested/indented      2.596Mi ±  5%   1.973Mi ± 0%  -24.00% (p=0.002 n=6)
+Format/nested/min           400.7Ki ±  4%   369.8Ki ± 7%   -7.69% (p=0.002 n=6)
+Format/numbers/indented     598.9Ki ±  3%   515.2Ki ± 0%  -13.98% (p=0.002 n=6)
+Format/numbers/min          509.3Ki ± 13%   482.5Ki ± 0%   -5.26% (p=0.002 n=6)
+Format/records/indented     322.1Ki ±  3%   256.0Ki ± 3%  -20.51% (p=0.002 n=6)
+Format/records/min          259.3Ki ±  4%   222.7Ki ± 6%  -14.12% (p=0.002 n=6)
+Format/text/indented       125.20Ki ±  5%   93.90Ki ± 8%  -25.00% (p=0.002 n=6)
+Format/text/min            121.16Ki ±  2%   89.43Ki ± 2%  -26.19% (p=0.002 n=6)
+geomean                     159.0Ki         126.0Ki       -20.75%
+
+                         │     swar     │                simd                │
+                         │  allocs/op   │ allocs/op   vs base                │
+Format/file/citm_catalog   0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/file/twitter        0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/nested/indented     1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/nested/min          0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/numbers/indented    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/numbers/min         0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/records/indented    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/records/min         0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/text/indented       0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+Format/text/min            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6) ¹
+geomean                               ²               +0.00%               ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
 ```
 
 ## Format (SIMD build) versus encoding/json.Indent
@@ -74,71 +109,71 @@ The baseline only re-indents; it makes no layout decisions. It is `json.Indent` 
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
                          │   indent    │               jsonfmt                │
                          │   sec/op    │    sec/op     vs base                │
-Format/file/citm_catalog   1.498m ± 2%    1.916m ± 1%   +27.90% (p=0.002 n=6)
-Format/file/twitter        628.3µ ± 2%    751.7µ ± 2%   +19.65% (p=0.002 n=6)
-Format/nested/indented     16.56m ± 3%    21.73m ± 3%   +31.20% (p=0.002 n=6)
-Format/nested/min          13.35m ± 2%    19.17m ± 1%   +43.58% (p=0.002 n=6)
-Format/numbers/indented    14.07m ± 1%    30.12m ± 1%  +114.08% (p=0.002 n=6)
-Format/numbers/min         13.00m ± 1%    29.39m ± 0%  +126.07% (p=0.002 n=6)
-Format/records/indented    11.33m ± 2%    12.93m ± 1%   +14.08% (p=0.002 n=6)
-Format/records/min         9.935m ± 2%   12.228m ± 2%   +23.08% (p=0.002 n=6)
-Format/text/indented       7.968m ± 1%    8.658m ± 1%    +8.67% (p=0.002 n=6)
-Format/text/min            7.861m ± 1%    8.392m ± 2%    +6.76% (p=0.002 n=6)
-geomean                    6.964m         9.518m        +36.66%
+Format/file/citm_catalog   1.554m ± 1%    2.115m ± 0%   +36.07% (p=0.002 n=6)
+Format/file/twitter        648.8µ ± 0%    738.5µ ± 0%   +13.83% (p=0.002 n=6)
+Format/nested/indented     16.62m ± 2%    22.80m ± 1%   +37.15% (p=0.002 n=6)
+Format/nested/min          12.97m ± 6%    20.05m ± 2%   +54.52% (p=0.002 n=6)
+Format/numbers/indented    13.22m ± 1%    30.94m ± 1%  +134.10% (p=0.002 n=6)
+Format/numbers/min         12.14m ± 1%    30.24m ± 1%  +149.03% (p=0.002 n=6)
+Format/records/indented    11.40m ± 1%    13.64m ± 2%   +19.65% (p=0.002 n=6)
+Format/records/min         9.871m ± 1%   13.031m ± 1%   +32.00% (p=0.002 n=6)
+Format/text/indented       7.940m ± 1%    6.744m ± 1%   -15.06% (p=0.002 n=6)
+Format/text/min            7.738m ± 0%    6.588m ± 0%   -14.86% (p=0.002 n=6)
+geomean                    6.891m         9.380m        +36.13%
 
                          │    indent     │               jsonfmt               │
                          │      B/s      │     B/s       vs base               │
-Format/file/citm_catalog   1099.8Mi ± 2%   859.9Mi ± 1%  -21.81% (p=0.002 n=6)
-Format/file/twitter         958.6Mi ± 2%   801.1Mi ± 2%  -16.43% (p=0.002 n=6)
-Format/nested/indented      626.3Mi ± 3%   477.3Mi ± 3%  -23.78% (p=0.002 n=6)
-Format/nested/min           299.9Mi ± 2%   208.9Mi ± 1%  -30.35% (p=0.002 n=6)
-Format/numbers/indented     456.4Mi ± 1%   213.2Mi ± 1%  -53.29% (p=0.002 n=6)
-Format/numbers/min          307.7Mi ± 1%   136.1Mi ± 0%  -55.77% (p=0.002 n=6)
-Format/records/indented     601.4Mi ± 2%   527.2Mi ± 1%  -12.34% (p=0.002 n=6)
-Format/records/min          402.6Mi ± 2%   327.1Mi ± 2%  -18.75% (p=0.002 n=6)
-Format/text/indented        538.7Mi ± 1%   495.7Mi ± 1%   -7.98% (p=0.002 n=6)
-Format/text/min             508.9Mi ± 1%   476.6Mi ± 2%   -6.33% (p=0.002 n=6)
-geomean                     532.9Mi        389.9Mi       -26.83%
+Format/file/citm_catalog   1059.7Mi ± 1%   778.8Mi ± 0%  -26.51% (p=0.002 n=6)
+Format/file/twitter         928.3Mi ± 0%   815.5Mi ± 0%  -12.15% (p=0.002 n=6)
+Format/nested/indented      624.0Mi ± 2%   455.0Mi ± 1%  -27.09% (p=0.002 n=6)
+Format/nested/min           308.6Mi ± 5%   199.7Mi ± 2%  -35.28% (p=0.002 n=6)
+Format/numbers/indented     485.8Mi ± 1%   207.5Mi ± 1%  -57.28% (p=0.002 n=6)
+Format/numbers/min          329.4Mi ± 1%   132.3Mi ± 1%  -59.84% (p=0.002 n=6)
+Format/records/indented     598.0Mi ± 1%   499.7Mi ± 2%  -16.43% (p=0.002 n=6)
+Format/records/min          405.2Mi ± 1%   307.0Mi ± 1%  -24.24% (p=0.002 n=6)
+Format/text/indented        540.6Mi ± 1%   636.5Mi ± 1%  +17.74% (p=0.002 n=6)
+Format/text/min             516.9Mi ± 0%   607.1Mi ± 0%  +17.45% (p=0.002 n=6)
+geomean                     538.6Mi        395.6Mi       -26.54%
 ```
 
 ## Stage 1 and kernels
 
 ```
 cpu: 13th Gen Intel(R) Core(TM) i9-13900K
-                                │    stage1     │
-                                │      B/s      │
-Stage1/scalar/file/citm_catalog    464.1Mi ± 0%
-Stage1/scalar/file/twitter         451.9Mi ± 0%
-Stage1/scalar/nested/indented      438.1Mi ± 0%
-Stage1/scalar/nested/min           428.7Mi ± 0%
-Stage1/scalar/numbers/indented     453.0Mi ± 0%
-Stage1/scalar/numbers/min          446.9Mi ± 0%
-Stage1/scalar/records/indented     446.6Mi ± 0%
-Stage1/scalar/records/min          430.5Mi ± 2%
-Stage1/scalar/text/indented        372.8Mi ± 0%
-Stage1/scalar/text/min             371.1Mi ± 1%
-Stage1/swar/file/citm_catalog      1.241Gi ± 6%
-Stage1/swar/file/twitter           1.054Gi ± 2%
-Stage1/swar/nested/indented       1005.5Mi ± 1%
-Stage1/swar/nested/min             977.4Mi ± 3%
-Stage1/swar/numbers/indented       1.132Gi ± 4%
-Stage1/swar/numbers/min            1.112Gi ± 0%
-Stage1/swar/records/indented       1.057Gi ± 4%
-Stage1/swar/records/min            956.9Mi ± 1%
-Stage1/swar/text/indented          692.9Mi ± 1%
-Stage1/swar/text/min               687.0Mi ± 0%
-Stage1/avx2/file/citm_catalog      4.691Gi ± 7%
-Stage1/avx2/file/twitter           3.673Gi ± 2%
-Stage1/avx2/nested/indented        2.786Gi ± 3%
-Stage1/avx2/nested/min             2.452Gi ± 3%
-Stage1/avx2/numbers/indented       3.631Gi ± 3%
-Stage1/avx2/numbers/min            3.426Gi ± 2%
-Stage1/avx2/records/indented       3.223Gi ± 2%
-Stage1/avx2/records/min            2.661Gi ± 3%
-Stage1/avx2/text/indented          1.225Gi ± 1%
-Stage1/avx2/text/min               1.220Gi ± 1%
-Classify/scalar                    464.9Mi ± 0%
-Classify/swar                      1.380Gi ± 0%
-Classify/avx2                      14.94Gi ± 0%
-geomean                            1.096Gi
+                                │    stage1    │
+                                │     B/s      │
+Stage1/scalar/file/citm_catalog   468.1Mi ± 0%
+Stage1/scalar/file/twitter        456.4Mi ± 0%
+Stage1/scalar/nested/indented     443.3Mi ± 2%
+Stage1/scalar/nested/min          432.8Mi ± 0%
+Stage1/scalar/numbers/indented    457.8Mi ± 0%
+Stage1/scalar/numbers/min         450.8Mi ± 0%
+Stage1/scalar/records/indented    450.9Mi ± 0%
+Stage1/scalar/records/min         436.8Mi ± 0%
+Stage1/scalar/text/indented       405.2Mi ± 1%
+Stage1/scalar/text/min            404.8Mi ± 1%
+Stage1/swar/file/citm_catalog     1.243Gi ± 0%
+Stage1/swar/file/twitter          1.154Gi ± 0%
+Stage1/swar/nested/indented       1.076Gi ± 1%
+Stage1/swar/nested/min            1.008Gi ± 0%
+Stage1/swar/numbers/indented      1.163Gi ± 0%
+Stage1/swar/numbers/min           1.110Gi ± 2%
+Stage1/swar/records/indented      1.125Gi ± 0%
+Stage1/swar/records/min           1.033Gi ± 0%
+Stage1/swar/text/indented         894.0Mi ± 0%
+Stage1/swar/text/min              892.6Mi ± 0%
+Stage1/avx2/file/citm_catalog     5.552Gi ± 0%
+Stage1/avx2/file/twitter          4.156Gi ± 1%
+Stage1/avx2/nested/indented       3.318Gi ± 2%
+Stage1/avx2/nested/min            2.732Gi ± 0%
+Stage1/avx2/numbers/indented      4.327Gi ± 1%
+Stage1/avx2/numbers/min           3.656Gi ± 1%
+Stage1/avx2/records/indented      3.861Gi ± 0%
+Stage1/avx2/records/min           2.932Gi ± 1%
+Stage1/avx2/text/indented         1.923Gi ± 2%
+Stage1/avx2/text/min              1.920Gi ± 0%
+Classify/scalar                   497.9Mi ± 1%
+Classify/swar                     1.466Gi ± 0%
+Classify/avx2                     17.01Gi ± 0%
+geomean                           1.216Gi
 ```

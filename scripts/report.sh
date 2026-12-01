@@ -18,6 +18,8 @@ environment() {
 		"$(grep '^some' "$1/load-before.txt")" "$(grep '^some' "$1/load-after.txt")"
 	if [ -s "$1/rounds.txt" ]; then
 		printf -- '- Rounds: %s\n' "$(wc -l < "$1/rounds.txt" | tr -d ' ')"
+	elif [ -s "$1/rounds-count.txt" ]; then
+		printf -- '- Rounds: %s\n' "$(cat "$1/rounds-count.txt")"
 	fi
 	printf '\nPer-CPU busy share over 2 s before the run:\n\n'
 	block sed '/^$/q' "$1/load-before.txt"

@@ -1,16 +1,16 @@
-cpu0  41.4%	cpu1  44.2%	cpu2  41.8%	cpu3  36.8%	cpu4  39.8%	cpu5  36.0%	cpu6  36.3%	cpu7  45.3%
-cpu8  40.5%	cpu10   4.0%	cpu12   4.0%	cpu13   2.5%	cpu14  41.7%	cpu15  46.7%	cpu16  29.0%	cpu17  33.8%
-cpu18  21.8%	cpu19  16.1%	cpu20  26.0%	cpu21  23.2%	cpu22  47.4%	cpu23  19.7%	cpu24  46.8%	cpu25  50.2%
-cpu26  52.9%	cpu27  67.2%	cpu28  40.7%	cpu29  59.2%	cpu30  70.1%	cpu31  49.6%		
+cpu0   2.5%	cpu1   0.0%	cpu2   3.0%	cpu3   0.5%	cpu4   2.0%	cpu5   0.0%	cpu6   1.0%	cpu7   0.0%
+cpu8   3.5%	cpu10   2.0%	cpu12   3.0%	cpu13   0.0%	cpu14   2.0%	cpu15   0.0%	cpu16   6.5%	cpu17   8.8%
+cpu18  13.6%	cpu19   6.6%	cpu20   7.0%	cpu21  25.9%	cpu22   6.1%	cpu23   4.1%	cpu24   9.0%	cpu25   8.0%
+cpu26   8.0%	cpu27   8.5%	cpu28  16.5%	cpu29   7.5%	cpu30   7.0%	cpu31   7.0%		
 
-some avg10=0.11 avg60=0.18 avg300=0.49 total=23286545648
+some avg10=0.00 avg60=0.00 avg300=0.00 total=38152432774
 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
 
     PID %CPU PSR COMMAND
-3150106  240  16 qemu-system-x86
-1717914  210   4 vet
-1717919  120   8 compile
-3605465 18.1  24 plasmashell
-1717477 15.4   6 go
-   4371 12.5  20 kwin_wayland
-1713732  9.1  12 claude
+2358740 16.3  28 plasmashell
+3375597 15.2  19 chrome
+   4371 12.6  21 kwin_wayland
+2538707  6.6  29 chrome
+2538644  5.0  18 chrome
+3574553  4.3  23 strawberry
+1474779  4.1  19 firefox
