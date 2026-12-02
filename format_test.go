@@ -48,7 +48,103 @@ func checkFormatted(t *testing.T, src []byte, opt Options) []byte {
 			t.Fatalf("line of width %d > %d holds more than one value: %q", w, opt.Width, line)
 		}
 	}
+	if opt.SplitArrayElementItems > 0 {
+		checkSplitArrays(t, out, opt.SplitArrayElementItems)
+	}
 	return out
+}
+
+// checkSplitArrays independently scans valid formatted JSON output and asserts
+// that no array of >= 2 elements containing a container element with >= k
+// members puts multiple elements (or its brackets and elements) on one line.
+func checkSplitArrays(t *testing.T, out []byte, k int) {
+	t.Helper()
+	type frame struct {
+		isArray     bool
+		expectKey   bool
+		openLine    int
+		count       int
+		hasBigChild bool
+		prevEndLine int
+		sameLine    bool
+	}
+	var stack []frame
+	line := 1
+	finishValue := func(isContainer bool, childCount, startLine, endLine int) {
+		if len(stack) == 0 {
+			return
+		}
+		top := &stack[len(stack)-1]
+		if top.isArray {
+			if top.count == 0 {
+				if startLine <= top.openLine {
+					top.sameLine = true
+				}
+			} else if startLine <= top.prevEndLine {
+				top.sameLine = true
+			}
+			if isContainer && childCount >= k {
+				top.hasBigChild = true
+			}
+		}
+		top.count++
+		top.prevEndLine = endLine
+	}
+	for i := 0; i < len(out); {
+		switch c := out[i]; c {
+		case ' ', '\t', '\r':
+			i++
+		case '\n':
+			line++
+			i++
+		case ',':
+			if len(stack) > 0 && !stack[len(stack)-1].isArray {
+				stack[len(stack)-1].expectKey = true
+			}
+			i++
+		case ':':
+			if len(stack) > 0 {
+				stack[len(stack)-1].expectKey = false
+			}
+			i++
+		case '[', '{':
+			isArr := c == '['
+			stack = append(stack, frame{isArray: isArr, expectKey: !isArr, openLine: line})
+			i++
+		case ']', '}':
+			f := stack[len(stack)-1]
+			stack = stack[:len(stack)-1]
+			if f.isArray && f.count >= 2 && f.hasBigChild && (f.sameLine || line <= f.prevEndLine) {
+				t.Fatalf("SplitArrayElementItems=%d: splitting array has elements on one line:\n%s", k, out)
+			}
+			finishValue(true, f.count, f.openLine, line)
+			i++
+		case '"':
+			startLine := line
+			i++
+			for i < len(out) {
+				if out[i] == '\\' {
+					i += 2
+					continue
+				}
+				if out[i] == '"' {
+					i++
+					break
+				}
+				i++
+			}
+			if len(stack) > 0 && !stack[len(stack)-1].isArray && stack[len(stack)-1].expectKey {
+				continue
+			}
+			finishValue(false, 0, startLine, line)
+		default:
+			startLine := line
+			for i < len(out) && !delimiter[out[i]] {
+				i++
+			}
+			finishValue(false, 0, startLine, line)
+		}
+	}
 }
 
 // innerCommas counts the commas outside strings on a line, except a final
@@ -382,6 +478,13 @@ func genScalar(r *rand.Rand) string {
 
 func TestRandomDocuments(t *testing.T) {
 	r := rand.New(rand.NewPCG(7, 8))
+	split2 := DefaultOptions()
+	split2.SplitArrayElementItems = 2
+	deepSplit := Options{
+		Width: 120, Indent: 2, MaxInlineComplexity: 4, MaxCompactArrayComplexity: 4,
+		MinCompactArrayRowItems: 2, MaxTableRowComplexity: 4, MaxKeyPadding: 8,
+		SplitArrayElementItems: 1,
+	}
 	opts := []Options{
 		DefaultOptions(),
 		{
@@ -389,11 +492,215 @@ func TestRandomDocuments(t *testing.T) {
 			MinCompactArrayRowItems: 2, MaxTableRowComplexity: 1, MaxKeyPadding: 4,
 		},
 		{Width: 0, Indent: 1},
+		split2,
+		deepSplit,
 	}
 	for i := range 600 {
 		var b strings.Builder
 		genValue(r, &b, 0)
 		checkFormatted(t, []byte(b.String()), opts[i%len(opts)])
+	}
+}
+
+func TestSplitArrayElementItems(t *testing.T) {
+	withK := func(base Options, k int) Options {
+		base.SplitArrayElementItems = k
+		return base
+	}
+	d := DefaultOptions()
+
+	// Unchanged across all K = 0, 1, 2, 3.
+	unchanged := []struct {
+		name string
+		opt  Options
+		in   string
+		want string
+	}{
+		{"scalar array inline", d, `[1,2,3]`, "[1, 2, 3]\n"},
+		{
+			"scalar array compact", func() Options { o := d; o.Width = 40; return o }(),
+			`[1.5,22.25,3,4,5,6,7,8,9,10,11,12,13,14,15,16]`,
+			`[
+     1.5,  22.25,  3,     4,     5,
+     6,     7,     8,     9,    10,
+    11,    12,    13,    14,    15,
+    16
+]
+`,
+		},
+		{"single-element object array", d, `[{"id":1,"name":"Bob"}]`, `[ {"id": 1, "name": "Bob"} ]` + "\n"},
+		{"empty object elements", d, `[{},{}]`, `[{}, {}]` + "\n"},
+		{"empty array elements", d, `[[],[]]`, `[[], []]` + "\n"},
+		{"object with scalar array", d, `{"a":[1,2]}`, `{ "a": [1, 2] }` + "\n"},
+	}
+	for _, tc := range unchanged {
+		for _, k := range []int{0, 1, 2, 3} {
+			t.Run(fmt.Sprintf("%s/k=%d", tc.name, k), func(t *testing.T) {
+				got := checkFormatted(t, []byte(tc.in), withK(tc.opt, k))
+				if string(got) != tc.want {
+					t.Errorf("got:\n%s\nwant:\n%s", got, tc.want)
+				}
+			})
+		}
+	}
+
+	// 19x {"id": 1} goes compact at default width 120 when not split.
+	nineteen := "[" + strings.TrimSuffix(strings.Repeat(`{"id":1},`, 19), ",") + "]"
+	nineteenCompact := "[\n" +
+		"    {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1},\n" +
+		"    {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}, {\"id\": 1}\n" +
+		"]\n"
+	nineteenTable := "[\n" + strings.Repeat("    {\"id\": 1},\n", 18) + "    {\"id\": 1}\n]\n"
+
+	// 8x {"a": 1, "b": 2} exceeds 120 cols inline and packs compact when not split.
+	eight2Key := "[" + strings.TrimSuffix(strings.Repeat(`{"a":1,"b":2},`, 8), ",") + "]"
+	eight2KeyCompact := "[\n" +
+		"    {\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 2},\n" +
+		"    {\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 2}\n" +
+		"]\n"
+	eight2KeyTable := "[\n" + strings.Repeat("    {\"a\": 1, \"b\": 2},\n", 7) + "    {\"a\": 1, \"b\": 2}\n]\n"
+
+	deep := d
+	deep.MaxInlineComplexity = 3
+	deep.MaxCompactArrayComplexity = 3
+	deep.MaxTableRowComplexity = 3
+
+	deepCompact := deep
+	deepCompact.MinCompactArrayRowItems = 2
+
+	cases := []struct {
+		name string
+		opt  Options
+		in   string
+		want string
+	}{
+		// 1-key object arrays: unchanged at K=0,2,3; split at K=1.
+		{"1-key inline/k=0", withK(d, 0), `[{"id":1},{"id":2}]`, "[ {\"id\": 1}, {\"id\": 2} ]\n"},
+		{"1-key inline/k=1", withK(d, 1), `[{"id":1},{"id":2}]`, "[\n    {\"id\": 1},\n    {\"id\": 2}\n]\n"},
+		{"1-key inline/k=2", withK(d, 2), `[{"id":1},{"id":2}]`, "[ {\"id\": 1}, {\"id\": 2} ]\n"},
+		{"1-key inline/k=3", withK(d, 3), `[{"id":1},{"id":2}]`, "[ {\"id\": 1}, {\"id\": 2} ]\n"},
+		{"1-key compact/k=0", withK(d, 0), nineteen, nineteenCompact},
+		{"1-key compact/k=1", withK(d, 1), nineteen, nineteenTable},
+		{"1-key compact/k=2", withK(d, 2), nineteen, nineteenCompact},
+		{"1-key compact/k=3", withK(d, 3), nineteen, nineteenCompact},
+
+		// 2-key object arrays: inline/compact at K=0,3; table at K=1,2.
+		{"2-key inline/k=0", withK(d, 0), `[{"id":1,"name":"Bob"},{"id":22,"name":"Carol"}]`, "[ {\"id\": 1, \"name\": \"Bob\"}, {\"id\": 22, \"name\": \"Carol\"} ]\n"},
+		{"2-key inline/k=1", withK(d, 1), `[{"id":1,"name":"Bob"},{"id":22,"name":"Carol"}]`, "[\n    {\"id\":  1, \"name\": \"Bob\"  },\n    {\"id\": 22, \"name\": \"Carol\"}\n]\n"},
+		{"2-key inline/k=2", withK(d, 2), `[{"id":1,"name":"Bob"},{"id":22,"name":"Carol"}]`, "[\n    {\"id\":  1, \"name\": \"Bob\"  },\n    {\"id\": 22, \"name\": \"Carol\"}\n]\n"},
+		{"2-key inline/k=3", withK(d, 3), `[{"id":1,"name":"Bob"},{"id":22,"name":"Carol"}]`, "[ {\"id\": 1, \"name\": \"Bob\"}, {\"id\": 22, \"name\": \"Carol\"} ]\n"},
+		{"2-key compact/k=0", withK(d, 0), eight2Key, eight2KeyCompact},
+		{"2-key compact/k=2", withK(d, 2), eight2Key, eight2KeyTable},
+		{"2-key compact/k=3", withK(d, 3), eight2Key, eight2KeyCompact},
+
+		// Mixed object + scalar array: expands via members when split.
+		{"mixed object+scalar/k=0", withK(d, 0), `[{"a":1,"b":2},3]`, "[ {\"a\": 1, \"b\": 2}, 3 ]\n"},
+		{"mixed object+scalar/k=2", withK(d, 2), `[{"a":1,"b":2},3]`, "[\n    {\"a\": 1, \"b\": 2},\n    3\n]\n"},
+		{"mixed object+scalar/k=3", withK(d, 3), `[{"a":1,"b":2},3]`, "[ {\"a\": 1, \"b\": 2}, 3 ]\n"},
+
+		// 2D array: inline at K=0,3; 2-row table at K=1,2.
+		{"2D array/k=0", withK(d, 0), `[[1,2],[3,4]]`, "[ [1, 2], [3, 4] ]\n"},
+		{"2D array/k=2", withK(d, 2), `[[1,2],[3,4]]`, "[\n    [1, 2],\n    [3, 4]\n]\n"},
+		{"2D array/k=3", withK(d, 3), `[[1,2],[3,4]]`, "[ [1, 2], [3, 4] ]\n"},
+
+		// README "people"/"scores" example at default width 120.
+		{
+			"README people+scores at width 120/k=2", withK(d, 2),
+			`{"people":[{"id":1,"name":"Bob","email":"bob@example.com"},{"id":22,"name":"Carol"}],"scores":[1.5,22.25,3]}`,
+			`{
+    "people": [
+        {"id":  1, "name": "Bob",   "email": "bob@example.com"},
+        {"id": 22, "name": "Carol"                            }
+    ],
+    "scores": [1.5, 22.25, 3]
+}
+`,
+		},
+
+		// Enclosing inline/compact/table ancestors at complexity 3 never flatten a splitting array.
+		{
+			"inline 3 ancestor/k=2", withK(deep, 2),
+			`{"wrap":[{"a":1,"b":2},{"a":3,"b":4}]}`,
+			`{
+    "wrap": [
+        {"a": 1, "b": 2},
+        {"a": 3, "b": 4}
+    ]
+}
+`,
+		},
+		{
+			"compact 3 ancestor/k=2", withK(deepCompact, 2),
+			`[[[1,2],[3,4]],[[5,6],[7,8]],[[9,10],[11,12]]]`,
+			`[
+    [
+        [1, 2],
+        [3, 4]
+    ],
+    [
+        [5, 6],
+        [7, 8]
+    ],
+    [
+        [ 9, 10],
+        [11, 12]
+    ]
+]
+`,
+		},
+		{
+			"table 3 nested-column ancestor/k=2", withK(deep, 2),
+			`{"r1":[[1,2],[3,4]],"r2":[[5,6],[7,8]]}`,
+			`{
+    "r1": [
+        [1, 2],
+        [3, 4]
+    ],
+    "r2": [
+        [5, 6],
+        [7, 8]
+    ]
+}
+`,
+		},
+		{
+			"table 3 non-nested-column ancestor/k=2", withK(deep, 2),
+			`[{"a":[[1,2],[3,4]],"b":1},{"a":[9],"b":2}]`,
+			`[
+    {
+        "a": [
+            [1, 2],
+            [3, 4]
+        ],
+        "b": 1
+    },
+    { "a": [9], "b": 2 }
+]
+`,
+		},
+		{
+			"table 3 heterogeneous-column ancestor/k=2", withK(deep, 2),
+			`[{"a":[{"x":1,"y":2},{"x":3,"y":4}],"b":1},{"a":"s","b":2}]`,
+			`[
+    {
+        "a": [
+            {"x": 1, "y": 2},
+            {"x": 3, "y": 4}
+        ],
+        "b": 1
+    },
+    {"a": "s", "b": 2}
+]
+`,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := checkFormatted(t, []byte(tc.in), tc.opt)
+			if string(got) != tc.want {
+				t.Errorf("got:\n%s\nwant:\n%s", got, tc.want)
+			}
+		})
 	}
 }
 

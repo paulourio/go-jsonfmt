@@ -284,7 +284,7 @@ func (p *printer) measure(sh *rowShape, limit, avail, depth int) bool {
 	for _, j := range sh.rows {
 		r := &p.tape[j]
 		if !r.isContainer() || r.count() == 0 || r.cplx() > limit || int(r.width) > avail ||
-			(widest >= 0 && r.kind() != rowKind) {
+			(widest >= 0 && r.kind() != rowKind) || p.hasSplitArray(int(j)) {
 			return false
 		}
 		rowKind = r.kind()

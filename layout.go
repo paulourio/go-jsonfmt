@@ -97,7 +97,7 @@ func (p *printer) value(i, level, used int) {
 	switch {
 	case !t.isContainer():
 		p.scalar(t)
-	case t.count() == 0, t.cplx() <= p.opt.MaxInlineComplexity && used+int(t.width) <= p.opt.Width:
+	case t.count() == 0, t.cplx() <= p.opt.MaxInlineComplexity && used+int(t.width) <= p.opt.Width && !p.hasSplitArray(i):
 		p.inline(i)
 	case t.kind() == kindArray && p.compact(i, level):
 	case p.table(i, level):
@@ -222,7 +222,7 @@ func (p *printer) compact(i, level int) bool {
 		return false
 	}
 	avail := o.Width - p.indentW(level+1)
-	if avail < 0 {
+	if avail < 0 || p.hasSplitArray(i) {
 		return false
 	}
 	rowItems := max(1, o.MinCompactArrayRowItems)
@@ -376,6 +376,55 @@ func (p *printer) skip(j int) int {
 		return int(t.n)
 	}
 	return j + 1
+}
+
+// splitArray reports whether container i is a multi-element array that
+// SplitArrayElementItems forbids from placing multiple elements on one line:
+// at least two elements, with some direct element being a container of at
+// least SplitArrayElementItems members.
+func (p *printer) splitArray(i int) bool {
+	k := p.opt.SplitArrayElementItems
+	if k == 0 {
+		return false
+	}
+	t := &p.tape[i]
+	if t.kind() != kindArray || t.cplx() < 2 || t.count() < 2 {
+		return false
+	}
+	for j := i + 1; j < int(t.n); j = p.skip(j) {
+		if c := &p.tape[j]; c.isContainer() && c.count() >= k {
+			return true
+		}
+	}
+	return false
+}
+
+// hasSplitArray reports whether container i is, or contains, an array that
+// SplitArrayElementItems forbids from placing multiple elements on one line.
+// Its fast path stays within the inlining budget so disabled runs pay no call.
+func (p *printer) hasSplitArray(i int) bool {
+	if p.opt.SplitArrayElementItems == 0 {
+		return false
+	}
+	return p.hasSplitArraySlow(i)
+}
+
+func (p *printer) hasSplitArraySlow(i int) bool {
+	t := &p.tape[i]
+	if t.cplx() < 2 {
+		return false
+	}
+	if t.cplx() == 2 {
+		// Every splitting array has cplx >= 2 and every strict ancestor has
+		// cplx >= 3, so no strict descendant of a cplx == 2 container can split.
+		return p.splitArray(i)
+	}
+	for j := i; j < int(t.n); j++ {
+		if p.tape[j].cplx() >= 2 && p.splitArray(j) {
+			return true
+		}
+	}
+	return false
 }
 
 func brackets(k kind) (byte, byte) {

@@ -52,6 +52,7 @@ func optionsFrom(width uint16, indent, inline, compact, minItems, table, pad uin
 		MinCompactArrayRowItems:   int(minItems) % 6,
 		MaxTableRowComplexity:     int(table) % 5,
 		MaxKeyPadding:             int(pad) % 24,
+		SplitArrayElementItems:    int(width>>9) % 4,
 	}
 }
 
@@ -62,6 +63,7 @@ func optionsFrom(width uint16, indent, inline, compact, minItems, table, pad uin
 func FuzzFormatOptions(f *testing.F) {
 	for i, s := range fuzzSeeds() {
 		f.Add([]byte(s), uint16(20+i*13), uint8(i), uint8(i), uint8(i+1), uint8(i), uint8(i+2), uint8(i*3), i%3 == 0)
+		f.Add([]byte(s), uint16((i%3+1)<<9+(20+i*13)), uint8(i), uint8(3), uint8(3), uint8(2), uint8(3), uint8(i*3), false)
 	}
 	f.Fuzz(func(t *testing.T, src []byte, width uint16, indent, inline, compact, minItems, table, pad uint8,
 		straddle bool,

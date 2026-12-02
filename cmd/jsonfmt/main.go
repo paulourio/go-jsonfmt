@@ -77,6 +77,8 @@ func parseArgs(args []string, stderr io.Writer) (config, error) {
 		"deepest nesting of a table row (0 disables tables)")
 	fs.IntVar(&c.opt.MaxKeyPadding, "align", d.MaxKeyPadding,
 		"largest key width difference for which object values are aligned")
+	fs.IntVar(&c.opt.SplitArrayElementItems, "split-array", d.SplitArrayElementItems,
+		"member `count` of an element that splits a multi-element array across lines (0 disables)")
 	fs.IntVar(&c.opt.MaxOutputRatio, "max-output-ratio", d.MaxOutputRatio,
 		"fail when a file's output exceeds this `multiple` of its size, plus 1 MiB (-1 for no limit)")
 	fs.BoolVar(&c.write, "w", false, "write result to the source file instead of standard output")

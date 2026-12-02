@@ -33,6 +33,7 @@ func TestOptionBounds(t *testing.T) {
 		{"MinCompactArrayRowItems", 0, rowItemsLimit, func(o *Options, v int) { o.MinCompactArrayRowItems = v }},
 		{"MaxTableRowComplexity", 0, complexityLimit, func(o *Options, v int) { o.MaxTableRowComplexity = v }},
 		{"MaxKeyPadding", 0, widthLimit, func(o *Options, v int) { o.MaxKeyPadding = v }},
+		{"SplitArrayElementItems", 0, rowItemsLimit, func(o *Options, v int) { o.SplitArrayElementItems = v }},
 		{"MaxOutputRatio", -1, outputRatioLimit, func(o *Options, v int) { o.MaxOutputRatio = v }},
 	}
 	for _, f := range fields {
@@ -620,21 +621,25 @@ func TestReusedFormatterDoesNotAllocate(t *testing.T) {
 	if testing.Short() {
 		t.Skip("generates 10 MiB of documents")
 	}
-	f, err := NewFormatter(DefaultOptions())
-	if err != nil {
-		t.Fatal(err)
-	}
+	split := DefaultOptions()
+	split.SplitArrayElementItems = 2
 	docs := maps.Clone(corpus())
 	for _, d := range compareDocs() {
 		docs[d.name] = d.src
 	}
-	for name, src := range docs {
-		dst, err := f.Append(nil, src) // grow the buffers
+	for _, opt := range []Options{DefaultOptions(), split} {
+		f, err := NewFormatter(opt)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if n := testing.AllocsPerRun(2, func() { dst, _ = f.Append(dst[:0], src) }); n != 0 {
-			t.Errorf("%s: %v allocations per Append, want 0", name, n)
+		for name, src := range docs {
+			dst, err := f.Append(nil, src) // grow the buffers
+			if err != nil {
+				t.Fatal(err)
+			}
+			if n := testing.AllocsPerRun(2, func() { dst, _ = f.Append(dst[:0], src) }); n != 0 {
+				t.Errorf("%s (SplitArrayElementItems=%d): %v allocations per Append, want 0", name, opt.SplitArrayElementItems, n)
+			}
 		}
 	}
 }

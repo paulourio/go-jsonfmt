@@ -92,6 +92,12 @@ type Options struct {
 	// expanded or table object for its values to be aligned, 0 to 1<<20.
 	// FracturedJson calls it MaxPropNamePadding.
 	MaxKeyPadding int
+	// SplitArrayElementItems is the smallest member count of a container
+	// element that forces a multi-element array to place each element on its
+	// own line (skipping the inline and compact layouts, and keeping any
+	// enclosing inline container or table row from flattening the array onto
+	// one line). 0 disables this rule, keeping the earlier output. 0 to 1<<19.
+	SplitArrayElementItems int
 	// MaxOutputRatio bounds the output of each document to this many times
 	// the input size, plus 1 MiB so that small documents can always expand;
 	// formatting stops with ErrOutputTooLarge beyond it. 0 selects the
@@ -105,8 +111,9 @@ type Options struct {
 // Option limits enforced by NewFormatter, which the Options comments repeat.
 const (
 	widthLimit = 1 << 20
-	// rowItemsLimit bounds MinCompactArrayRowItems: an element needs at least
-	// two columns (one character and a comma), so no line holds more.
+	// rowItemsLimit bounds MinCompactArrayRowItems and SplitArrayElementItems:
+	// an element needs at least two columns (one character and a comma), so no
+	// line holds more.
 	rowItemsLimit = widthLimit / 2
 	indentLimit   = 64
 	// complexityLimit is the deepest nesting the tape records exactly; deeper
@@ -232,6 +239,7 @@ func newFormatter(opt Options, kernel string) (*Formatter, error) {
 		{"MinCompactArrayRowItems", opt.MinCompactArrayRowItems, rowItemsLimit},
 		{"MaxTableRowComplexity", opt.MaxTableRowComplexity, complexityLimit},
 		{"MaxKeyPadding", opt.MaxKeyPadding, widthLimit},
+		{"SplitArrayElementItems", opt.SplitArrayElementItems, rowItemsLimit},
 	} {
 		if f.val < 0 || f.val > f.max {
 			return nil, fmt.Errorf("%w: %s is %d, want 0 to %d", ErrInvalidOptions, f.name, f.val, f.max)

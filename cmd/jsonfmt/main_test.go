@@ -24,6 +24,29 @@ func TestStdinToStdout(t *testing.T) {
 	}
 }
 
+func TestSplitArrayFlag(t *testing.T) {
+	in := `{"people":[{"id":1,"name":"Bob","email":"bob@example.com"},{"id":22,"name":"Carol"}],"scores":[1.5,22.25,3]}`
+	want := "{\n" +
+		"    \"people\": [\n" +
+		"        {\"id\":  1, \"name\": \"Bob\",   \"email\": \"bob@example.com\"},\n" +
+		"        {\"id\": 22, \"name\": \"Carol\"                            }\n" +
+		"    ],\n" +
+		"    \"scores\": [1.5, 22.25, 3]\n" +
+		"}\n"
+	code, out, errs := runCLI(t, in, "-split-array", "2")
+	if code != exitOK || out != want || errs != "" {
+		t.Fatalf("-split-array 2: code %d, stderr %q, stdout:\n%s\nwant:\n%s", code, errs, out, want)
+	}
+	code, out, errs = runCLI(t, `[{"id":1,"name":"Bob"},{"id":22,"name":"Carol"}]`, "-split-array", "0")
+	if code != exitOK || out != "[ {\"id\": 1, \"name\": \"Bob\"}, {\"id\": 22, \"name\": \"Carol\"} ]\n" || errs != "" {
+		t.Fatalf("-split-array 0: code %d, stdout %q, stderr %q", code, out, errs)
+	}
+	code, _, errs = runCLI(t, "[]", "-split-array", "-1")
+	if code != exitError || !strings.Contains(errs, "SplitArrayElementItems") {
+		t.Fatalf("-split-array -1: code %d, stderr %q", code, errs)
+	}
+}
+
 func TestSyntaxErrorNamesInput(t *testing.T) {
 	code, out, errs := runCLI(t, "[1,\n]")
 	if code != exitError || out != "" || errs != "<standard input>:2:1: expected JSON value, found ']'\n" {
@@ -83,6 +106,8 @@ func TestUsageErrors(t *testing.T) {
 		{"-w", "-"},
 		{"-w", "-check", "x.json"},
 		{"-max-output-ratio", "-2"},
+		{"-split-array", "-1"},
+		{"-split-array", "524289"},
 	} {
 		if code, _, _ := runCLI(t, "1", args...); code != exitError {
 			t.Errorf("%v: code %d, want 2", args, code)
